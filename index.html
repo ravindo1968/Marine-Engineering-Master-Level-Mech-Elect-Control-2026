@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marine Engineering Practical Systems – Rafael Sukirno, CE</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep: #050a0f;
+  --bg-panel: #0a1520;
+  --bg-card: #0f1e2e;
+  --bg-card2: #112233;
+  --accent-blue: #00c8ff;
+  --accent-gold: #ffd700;
+  --accent-green: #00ff9d;
+  --accent-orange: #ff6b2b;
+  --accent-red: #ff3b3b;
+  --text-primary: #e8f4ff;
+  --text-secondary: #8ab4cc;
+  --text-mono: #00c8ff;
+  --border: rgba(0,200,255,0.15);
+  --border-gold: rgba(255,215,0,0.2);
+  --glow-blue: 0 0 20px rgba(0,200,255,0.3);
+  --glow-gold: 0 0 20px rgba(255,215,0,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
+
+/* GRID BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* SIDEBAR */
+#sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 240px;
+  background: rgba(5,10,15,0.95);
+  border-right: 1px solid var(--border);
+  z-index: 100;
+  overflow-y: auto;
+  padding: 0 0 40px 0;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.sidebar-logo .brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.sidebar-logo .title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  color: var(--accent-blue);
+  font-weight: 700;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-author {
+  padding: 8px 16px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.nav-section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 16px 4px;
+  opacity: 0.7;
+}
+
+#sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+#sidebar a:hover, #sidebar a.active {
+  color: var(--accent-blue);
+  border-left-color: var(--accent-blue);
+  background: rgba(0,200,255,0.05);
+}
+
+#sidebar a .nav-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  opacity: 0.7;
+  min-width: 22px;
+}
+
+/* MAIN CONTENT */
+#main {
+  margin-left: 240px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HAMBURGER */
+#hamburger {
+  display: none;
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 200;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--accent-blue);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 18px;
+  border-radius: 4px;
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 60px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  right: -200px; top: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(0,200,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#hero::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-gold);
+  padding: 6px 14px;
+  margin-bottom: 24px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(255,215,0,0.05);
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.hero-title .line1 { color: var(--text-primary); }
+.hero-title .line2 { color: var(--accent-blue); }
+.hero-title .line3 { color: var(--accent-gold); }
+
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 24px 0;
+  line-height: 1.7;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin: 32px 0;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: left;
+}
+
+.stat-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.hero-philosophy {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  max-width: 900px;
+  margin: 32px 0;
+}
+
+.phil-card {
+  border: 1px solid var(--border);
+  padding: 16px;
+  background: rgba(0,200,255,0.03);
+  position: relative;
+}
+
+.phil-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--accent-blue);
+}
+
+.phil-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  color: var(--accent-blue);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.phil-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hero-author {
+  margin-top: 40px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+  border-top: 1px solid var(--border-gold);
+  padding-top: 16px;
+  display: inline-block;
+}
+
+/* SECTION COMMON */
+section {
+  padding: 80px 60px 80px 80px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.section-title span { color: var(--accent-blue); }
+
+.section-desc {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+/* PHILOSOPHY BOX */
+.philosophy-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-gold);
+  padding: 32px;
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy-box::before {
+  content: 'FILOSOFI UTAMA';
+  position: absolute;
+  right: 24px; top: 24px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  opacity: 0.4;
+}
+
+.phil-quote {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.phil-sub {
+  font-size: 18px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ROLE GRID */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.role-card {
+  border: 1px solid var(--border);
+  padding: 20px 16px;
+  text-align: center;
+  background: var(--bg-card);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.role-card:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+}
+
+.role-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent-blue);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.role-card:hover::before { transform: scaleX(1); }
+
+.role-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.role-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  color: var(--accent-blue);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ENGINE ROOM MAP */
+.er-map {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.er-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.er-system {
+  border: 1px solid var(--border);
+  padding: 16px 12px;
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  position: relative;
+}
+
+.er-system:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-2px);
+}
+
+.er-system.active {
+  border-color: var(--accent-gold);
+  background: rgba(255,215,0,0.05);
+  box-shadow: var(--glow-gold);
+}
+
+.er-sys-icon { font-size: 24px; margin-bottom: 6px; display: block; }
+.er-sys-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.er-sys-code {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  margin-top: 4px;
+}
+
+/* SYSTEM DETAIL PANEL */
+#er-detail {
+  margin-top: 24px;
+  border: 1px solid var(--accent-blue);
+  padding: 24px;
+  background: rgba(0,200,255,0.03);
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#er-detail.show { display: block; }
+
+.detail-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px;
+  color: var(--accent-blue);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.detail-item {
+  border-left: 2px solid var(--accent-gold);
+  padding-left: 12px;
+}
+
+.detail-item-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.detail-item-value {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* EQUIPMENT DATABASE */
+.eq-search {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.eq-search input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 10px 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.eq-search input:focus { border-color: var(--accent-blue); }
+
+.eq-search select {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 10px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.eq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.eq-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.eq-card:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+}
+
+.eq-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.eq-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.eq-category {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--accent-gold);
+  background: rgba(255,215,0,0.1);
+  border: 1px solid rgba(255,215,0,0.2);
+  padding: 2px 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.eq-function {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.eq-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.eq-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-blue);
+  background: rgba(0,200,255,0.06);
+  border: 1px solid rgba(0,200,255,0.15);
+  padding: 2px 8px;
+}
+
+/* MODAL */
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.85);
+  overflow-y: auto;
+  padding: 40px 20px;
+}
+
+#modal.show { display: flex; align-items: flex-start; justify-content: center; }
+
+.modal-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--accent-blue);
+  max-width: 800px;
+  width: 100%;
+  box-shadow: var(--glow-blue);
+  position: relative;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modal-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-close {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+.modal-close:hover { border-color: var(--accent-red); color: var(--accent-red); }
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-section {
+  margin-bottom: 24px;
+}
+
+.modal-section-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.modal-section p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.modal-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.modal-section ul li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 4px 0 4px 16px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.modal-section ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent-blue);
+  font-size: 10px;
+}
+
+.brand-badge {
+  display: inline-block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  background: rgba(0,200,255,0.08);
+  border: 1px solid var(--border);
+  color: var(--accent-blue);
+  padding: 4px 12px;
+  margin: 4px 4px 4px 0;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  padding: 10px 20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: -1px;
+}
+
+.tab-btn:hover { color: var(--accent-blue); }
+.tab-btn.active {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* CONTROL SYSTEM CARDS */
+.ctrl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.ctrl-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.ctrl-card:hover {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 20px rgba(0,255,157,0.15);
+}
+
+.ctrl-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-green);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.ctrl-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.ctrl-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+}
+
+.ctrl-value {
+  color: var(--text-secondary);
+  text-align: right;
+  max-width: 200px;
+  font-size: 12px;
+}
+
+.failure-badge {
+  display: inline-block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  background: rgba(255,59,59,0.1);
+  border: 1px solid rgba(255,59,59,0.3);
+  color: var(--accent-red);
+  padding: 2px 8px;
+  margin: 2px;
+}
+
+/* INSTRUMENT CARDS */
+.instr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.instr-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-top: 3px solid var(--accent-blue);
+  transition: all 0.3s ease;
+}
+
+.instr-card:hover { box-shadow: var(--glow-blue); }
+
+.instr-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.instr-spec {
+  background: var(--bg-panel);
+  padding: 12px;
+  margin: 12px 0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-blue);
+  border-left: 2px solid var(--accent-blue);
+}
+
+/* TROUBLESHOOTING */
+.ts-case {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.ts-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.ts-header:hover { background: rgba(0,200,255,0.04); }
+
+.ts-symptom-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  background: rgba(255,107,43,0.15);
+  border: 1px solid rgba(255,107,43,0.3);
+  color: var(--accent-orange);
+  padding: 4px 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ts-symptom-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex: 1;
+}
+
+.ts-toggle {
+  color: var(--accent-blue);
+  font-size: 18px;
+  transition: transform 0.3s;
+}
+
+.ts-case.open .ts-toggle { transform: rotate(180deg); }
+
+.ts-body {
+  display: none;
+  padding: 0 20px 20px;
+}
+
+.ts-case.open .ts-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+.ts-step {
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+
+.ts-step-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.ts-step.symptom .ts-step-label { color: var(--accent-orange); }
+.ts-step.diagnosis .ts-step-label { color: var(--accent-blue); }
+.ts-step.cause .ts-step-label { color: var(--accent-red); }
+.ts-step.solution .ts-step-label { color: var(--accent-green); }
+
+.ts-step ul { list-style: none; padding: 0; }
+.ts-step ul li {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 3px 0 3px 14px;
+  position: relative;
+  line-height: 1.4;
+}
+.ts-step ul li::before { content: '→'; position: absolute; left: 0; font-size: 10px; color: var(--accent-blue); }
+
+/* PMS TABLE */
+.pms-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pms-table th {
+  background: var(--bg-panel);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--border-gold);
+}
+
+.pms-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.pms-table tr:hover td { background: rgba(0,200,255,0.03); }
+
+.pms-freq {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid;
+}
+
+.pms-freq.daily { color: var(--accent-green); border-color: rgba(0,255,157,0.3); background: rgba(0,255,157,0.06); }
+.pms-freq.weekly { color: var(--accent-blue); border-color: rgba(0,200,255,0.3); background: rgba(0,200,255,0.06); }
+.pms-freq.monthly { color: var(--accent-gold); border-color: rgba(255,215,0,0.3); background: rgba(255,215,0,0.06); }
+.pms-freq.annual { color: var(--accent-orange); border-color: rgba(255,107,43,0.3); background: rgba(255,107,43,0.06); }
+
+/* CASE STUDY */
+.case-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-red);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.case-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--accent-red);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.case-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.case-section {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.case-section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.case-section.penyebab .case-section-label { color: var(--accent-red); }
+.case-section.deteksi .case-section-label { color: var(--accent-blue); }
+.case-section.solusi .case-section-label { color: var(--accent-green); }
+.case-section.pencegahan .case-section-label { color: var(--accent-gold); }
+
+.case-section p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* JSA */
+.jsa-table-wrap { overflow-x: auto; }
+.jsa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 700px;
+}
+
+.jsa-table th {
+  background: var(--bg-panel);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--border-gold);
+}
+
+.jsa-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.risk-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  padding: 3px 10px;
+  border: 1px solid;
+  display: inline-block;
+}
+
+.risk-high { color: var(--accent-red); border-color: rgba(255,59,59,0.4); background: rgba(255,59,59,0.08); }
+.risk-med { color: var(--accent-orange); border-color: rgba(255,107,43,0.4); background: rgba(255,107,43,0.08); }
+.risk-low { color: var(--accent-green); border-color: rgba(0,255,157,0.4); background: rgba(0,255,157,0.08); }
+
+/* ENGINEER RANK */
+.rank-timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.rank-timeline::before {
+  content: '';
+  position: absolute;
+  left: 12px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-gold), var(--accent-blue));
+}
+
+.rank-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.rank-item::before {
+  content: '';
+  position: absolute;
+  left: -34px; top: 8px;
+  width: 14px; height: 14px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  border: 2px solid var(--bg-deep);
+}
+
+.rank-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+
+.rank-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.rank-duties ul { list-style: none; padding: 0; }
+.rank-duties li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 3px 0 3px 14px;
+  position: relative;
+}
+.rank-duties li::before { content: '▸'; position: absolute; left: 0; color: var(--accent-blue); font-size: 10px; }
+
+/* FAQ */
+.faq-item {
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.faq-question {
+  padding: 16px 20px;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+  user-select: none;
+}
+
+.faq-question:hover { background: rgba(0,200,255,0.04); }
+.faq-arrow { color: var(--accent-blue); font-size: 14px; transition: transform 0.3s; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+.faq-answer {
+  display: none;
+  padding: 0 20px 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  border-top: 1px solid var(--border);
+}
+
+.faq-item.open .faq-answer { display: block; }
+
+/* LEARNING MODEL */
+.model-flow {
+  display: flex;
+  gap: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 16px;
+}
+
+.flow-step {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  position: relative;
+}
+
+.flow-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -12px; top: 28px;
+  color: var(--accent-gold);
+  font-size: 20px;
+  z-index: 1;
+}
+
+.flow-circle {
+  width: 60px; height: 60px;
+  border: 2px solid var(--accent-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  font-size: 22px;
+  background: rgba(0,200,255,0.06);
+  transition: all 0.3s ease;
+}
+
+.flow-step:hover .flow-circle {
+  background: rgba(0,200,255,0.15);
+  box-shadow: var(--glow-blue);
+}
+
+.flow-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* TOOLS GRID */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-top: 3px solid var(--accent-gold);
+  transition: all 0.3s ease;
+}
+
+.tool-card:hover {
+  box-shadow: var(--glow-gold);
+  border-color: var(--accent-gold);
+}
+
+.tool-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.tool-eng-name {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+/* DOWNLOAD CENTER */
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.download-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.download-card:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+}
+
+.dl-icon {
+  font-size: 32px;
+  min-width: 40px;
+  text-align: center;
+}
+
+.dl-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.dl-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* SELF LEARN */
+.self-learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.sl-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.sl-card:hover { border-color: var(--accent-green); }
+
+.sl-step {
+  position: absolute;
+  right: 16px; top: 16px;
+  font-family: 'Orbitron', monospace;
+  font-size: 40px;
+  font-weight: 900;
+  color: rgba(0,255,157,0.08);
+  line-height: 1;
+}
+
+.sl-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-green);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* RATIO BAR */
+.ratio-container {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin-bottom: 40px;
+}
+
+.ratio-bar {
+  display: flex;
+  height: 40px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.ratio-practice {
+  width: 70%;
+  background: linear-gradient(90deg, rgba(0,200,255,0.3), rgba(0,200,255,0.15));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ratio-theory {
+  width: 30%;
+  background: linear-gradient(90deg, rgba(255,215,0,0.15), rgba(255,215,0,0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* FOOTER */
+footer {
+  padding: 40px 80px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-author {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.footer-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+/* INLINE AUTHOR TAG */
+.inline-author {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-gold);
+  letter-spacing: 1px;
+  opacity: 0.6;
+  margin-bottom: 40px;
+}
+
+/* RISK MITIGATION */
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.risk-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-orange);
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.risk-card:hover { box-shadow: 0 0 20px rgba(255,107,43,0.2); }
+
+.risk-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  #hamburger { display: block; }
+  #main { margin-left: 0; }
+  section { padding: 60px 24px; }
+  #hero { padding: 80px 24px 60px; }
+  .er-grid { grid-template-columns: repeat(2, 1fr); }
+  footer { padding: 40px 24px; }
+}
+
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<button id="hamburger" onclick="toggleSidebar()">☰</button>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">POLTEK PELAYARAN × HANG TUAH</div>
+    <div class="title">Marine Engineering<br>Practical Systems</div>
+  </div>
+  <div class="sidebar-author">Rafael Sukirno, CE</div>
+
+  <div class="nav-section-label">NAVIGASI</div>
+  <a href="#hero" class="active"><span class="nav-num">00</span> Beranda</a>
+  <a href="#filosofi"><span class="nav-num">01</span> Filosofi Pembelajaran</a>
+  <a href="#s1"><span class="nav-num">02</span> Engine Room Map</a>
+  <a href="#s2"><span class="nav-num">03</span> Database Equipment</a>
+  <a href="#s3"><span class="nav-num">04</span> Control System Nyata</a>
+  <a href="#s4"><span class="nav-num">05</span> Instrument & Kalibrasi</a>
+  <a href="#s5"><span class="nav-num">06</span> Tools Wajib Engineer</a>
+  <a href="#s6"><span class="nav-num">07</span> Plan Maintenance</a>
+  <a href="#s7"><span class="nav-num">08</span> Troubleshooting Master</a>
+  <a href="#s8"><span class="nav-num">09</span> Case Study Anomali</a>
+  <a href="#s9"><span class="nav-num">10</span> Mitigasi Risiko</a>
+  <a href="#s10"><span class="nav-num">11</span> Job Safety Analysis</a>
+  <a href="#s11"><span class="nav-num">12</span> Role Engineer Kapal</a>
+  <a href="#s12"><span class="nav-num">13</span> FAQ Real Operation</a>
+  <a href="#s13"><span class="nav-num">14</span> Self Learning System</a>
+  <a href="#s14"><span class="nav-num">15</span> Download Center</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Marine Engineering Master Level – Vocational Edition V-2s-2026</div>
+  <h1 class="hero-title">
+    <div class="line1">Marine Engineering</div>
+    <div class="line2">Practical Systems:</div>
+    <div class="line3">Mechanical, Electrical &amp; Control</div>
+  </h1>
+  <p class="hero-subtitle">
+    Platform pembelajaran teknika kapal paling komprehensif untuk pendidikan vokasi pelayaran D-III/D-IV. Berbasis alat nyata, brand nyata, kasus nyata — langsung aplikatif di atas kapal.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">14</div>
+      <div class="stat-label">SEKSI LENGKAP</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">DATABASE EQUIPMENT</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">70%</div>
+      <div class="stat-label">BERBASIS PRAKTIK</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">SISTEM KAPAL</div>
+    </div>
+  </div>
+
+  <div class="hero-philosophy">
+    <div class="phil-card">
+      <div class="phil-title">Operator</div>
+      <div class="phil-desc">Menjalankan sistem propulsi, kelistrikan, dan auxiliary sesuai prosedur.</div>
+    </div>
+    <div class="phil-card">
+      <div class="phil-title">Monitoring Eng.</div>
+      <div class="phil-desc">Memantau parameter, alarm, dan kondisi operasional seluruh sistem.</div>
+    </div>
+    <div class="phil-card">
+      <div class="phil-title">Maintenance Eng.</div>
+      <div class="phil-desc">Melaksanakan PMS sesuai jadwal dan standar maker.</div>
+    </div>
+    <div class="phil-card">
+      <div class="phil-title">Troubleshooter</div>
+      <div class="phil-desc">Mendiagnosa dan memperbaiki kerusakan berdasarkan logika sistem.</div>
+    </div>
+    <div class="phil-card">
+      <div class="phil-title">System Manager</div>
+      <div class="phil-desc">Mengelola seluruh sistem engine room secara aman dan efisien.</div>
+    </div>
+  </div>
+
+  <div class="hero-author">Rafael Sukirno, CE — Marine Engineer &amp; Maritime Vocational Educator<br>Politeknik Pelayaran Surabaya · Universitas Hang Tuah Surabaya</div>
+</section>
+
+<!-- FILOSOFI -->
+<section id="filosofi" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// FILOSOFI PEMBELAJARAN</div>
+    <h2 class="section-title">Engineer Kapal <span>Bukan Desainer</span> Sistem</h2>
+    <p class="section-desc">Pemahaman fundamental yang harus dimiliki setiap taruna sebelum memulai perjalanan karir di atas kapal.</p>
+  </div>
+
+  <div class="philosophy-box">
+    <div class="phil-quote">Engineer kapal tidak mendesain sistem.</div>
+    <div class="phil-sub">Engineer kapal memastikan sistem tetap bekerja.</div>
+    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.8; max-width: 700px;">
+      Sistem kapal — dari main engine hingga fire fighting system — telah dirancang oleh naval architect dan mechanical engineer di galangan kapal (shipyard) dan manufacturer. Tugas seorang marine engineer adalah <strong style="color: var(--text-primary);">memahami, mengoperasikan, memelihara, dan memperbaiki</strong> sistem tersebut. Bukan merancangnya dari nol.
+    </p>
+  </div>
+
+  <div class="ratio-container">
+    <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--accent-gold); letter-spacing: 2px; margin-bottom: 8px;">KOMPOSISI PEMBELAJARAN VOKASI</div>
+    <div class="ratio-bar">
+      <div class="ratio-practice">70% PRAKTIK</div>
+      <div class="ratio-theory">30% TEORI</div>
+    </div>
+    <div style="display: flex; gap: 40px; margin-top: 16px; flex-wrap: wrap;">
+      <div>
+        <div style="color: var(--accent-blue); font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 6px;">PRAKTIK MELIPUTI:</div>
+        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.8;">Alat nyata di workshop · Sistem engine room · Troubleshooting langsung · Brand equipment · Prosedur operasional</div>
+      </div>
+      <div>
+        <div style="color: var(--accent-gold); font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 6px;">TEORI DIPELAJARI MANDIRI:</div>
+        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.8;">PID control theory · Hukum kelistrikan · Diagram kompleks · Manual book · Internet & AI tools</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 32px;">
+    <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--accent-gold); letter-spacing: 2px; margin-bottom: 16px;">MODEL PEMBELAJARAN: SEE → UNDERSTAND → OPERATE → MAINTAIN → TROUBLESHOOT → MANAGE</div>
+    <div class="model-flow">
+      <div class="flow-step">
+        <div class="flow-circle">👁️</div>
+        <div class="flow-label">See</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Lihat alat nyata</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">🧠</div>
+        <div class="flow-label">Understand</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Pahami fungsi</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">🎮</div>
+        <div class="flow-label">Operate</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Jalankan sistem</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">🔧</div>
+        <div class="flow-label">Maintain</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Rawat peralatan</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">🔍</div>
+        <div class="flow-label">Troubleshoot</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Cari kerusakan</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-circle">📊</div>
+        <div class="flow-label">Manage</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Kelola sistem</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: ENGINE ROOM MAP -->
+<section id="s1" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 01</div>
+    <h2 class="section-title">Engine Room <span>Master Map</span></h2>
+    <p class="section-desc">Peta lengkap engine room kapal modern. Klik setiap sistem untuk melihat detail komponen, fungsi, dan parameter operasionalnya.</p>
+  </div>
+
+  <div class="er-map">
+    <div class="er-grid" id="erGrid">
+      <!-- Systems will be populated by JS -->
+    </div>
+    <div id="er-detail"></div>
+  </div>
+</section>
+
+<!-- SECTION 2: EQUIPMENT DATABASE -->
+<section id="s2" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 02</div>
+    <h2 class="section-title">Database <span>Equipment</span></h2>
+    <p class="section-desc">100+ peralatan engine room lengkap dengan fungsi, lokasi, parameter, brand nyata, maintenance, troubleshooting, dan spare part penting.</p>
+  </div>
+
+  <div class="eq-search">
+    <input type="text" id="eqSearch" placeholder="CARI EQUIPMENT... (contoh: fuel pump, separator)" oninput="filterEquipment()">
+    <select id="eqFilter" onchange="filterEquipment()">
+      <option value="">SEMUA KATEGORI</option>
+      <option value="Propulsi">Propulsi</option>
+      <option value="Bahan Bakar">Bahan Bakar</option>
+      <option value="Pelumasan">Pelumasan</option>
+      <option value="Pendinginan">Pendinginan</option>
+      <option value="Kelistrikan">Kelistrikan</option>
+      <option value="Boiler">Boiler</option>
+      <option value="Udara">Udara</option>
+      <option value="Ballast">Ballast</option>
+      <option value="Keselamatan">Keselamatan</option>
+      <option value="Kontrol">Kontrol</option>
+      <option value="HVAC">HVAC</option>
+      <option value="Navigasi Kamar Mesin">Navigasi Kamar Mesin</option>
+    </select>
+  </div>
+
+  <div class="eq-grid" id="eqGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 3: CONTROL SYSTEM -->
+<section id="s3" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 03</div>
+    <h2 class="section-title">Control System <span>Real Application</span></h2>
+    <p class="section-desc">Bukan teori kontrol — ini adalah aplikasi nyata sistem kontrol di kapal: dimana digunakan, sensor apa, actuator apa, dan apa yang sering rusak.</p>
+  </div>
+
+  <div class="ctrl-grid" id="ctrlGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 4: INSTRUMENT -->
+<section id="s4" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 04</div>
+    <h2 class="section-title">Instrument &amp; <span>Calibration</span> Master Guide</h2>
+    <p class="section-desc">Semua instrumen yang digunakan di engine room: cara kerja, cara kalibrasi, alat yang digunakan, standar kalibrasi, dan toleransi error.</p>
+  </div>
+
+  <div class="instr-grid" id="instrGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 5: TOOLS -->
+<section id="s5" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 05</div>
+    <h2 class="section-title">Tools Engineer <span>Wajib Kuasai</span></h2>
+    <p class="section-desc">Daftar tools yang harus dikuasai setiap marine engineer — fungsi, cara pakai, dan contoh penggunaan nyata di atas kapal.</p>
+  </div>
+
+  <div class="tools-grid" id="toolsGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 6: PMS -->
+<section id="s6" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 06</div>
+    <h2 class="section-title">Plan Maintenance <span>System (PMS)</span></h2>
+    <p class="section-desc">Sistem perawatan kapal terstruktur: inspection, preventive, predictive, calibration, dan record keeping sesuai standar Class Society.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('pms','inspection',this)">INSPECTION</button>
+    <button class="tab-btn" onclick="switchTab('pms','preventive',this)">PREVENTIVE</button>
+    <button class="tab-btn" onclick="switchTab('pms','predictive',this)">PREDICTIVE</button>
+    <button class="tab-btn" onclick="switchTab('pms','calibration',this)">CALIBRATION</button>
+  </div>
+
+  <div id="pms-inspection" class="tab-content active">
+    <div class="jsa-table-wrap">
+    <table class="pms-table">
+      <thead><tr><th>PERALATAN</th><th>INSPEKSI</th><th>FREKUENSI</th><th>PARAMETER YANG DIPERIKSA</th><th>STANDAR</th></tr></thead>
+      <tbody>
+        <tr><td>Main Engine</td><td>Visual & running check</td><td><span class="pms-freq daily">HARIAN</span></td><td>Temp exhaust, lube oil pressure, cooling water temp, RPM</td><td>Maker's manual, class rules</td></tr>
+        <tr><td>Generator</td><td>Load check & insulation test</td><td><span class="pms-freq weekly">MINGGUAN</span></td><td>Voltage, current, frequency, insulation resistance</td><td>SOLAS, class notation</td></tr>
+        <tr><td>Boiler</td><td>Safety valve, water level, burner</td><td><span class="pms-freq daily">HARIAN</span></td><td>Steam pressure, water level, flue gas temp, burner flame</td><td>Lloyd's Register, DNV-GL</td></tr>
+        <tr><td>Separator (purifier)</td><td>Vibration & discharge check</td><td><span class="pms-freq daily">HARIAN</span></td><td>Bowl speed, back pressure, sludge discharge interval</td><td>Maker's PMS schedule</td></tr>
+        <tr><td>Sea Water Pump</td><td>Leak & bearing check</td><td><span class="pms-freq weekly">MINGGUAN</span></td><td>Discharge pressure, bearing temp, shaft seal condition</td><td>IMO MSC, maker manual</td></tr>
+        <tr><td>Fire Pump</td><td>Start & pressure test</td><td><span class="pms-freq weekly">MINGGUAN</span></td><td>Discharge pressure ≥ SOLAS required, valve condition</td><td>SOLAS Chapter II-2</td></tr>
+        <tr><td>Air Compressor</td><td>Oil level, belt, safety valve</td><td><span class="pms-freq daily">HARIAN</span></td><td>Air pressure, oil pressure, intercooler temp</td><td>Class rules</td></tr>
+        <tr><td>Steering Gear</td><td>Functional test & oil level</td><td><span class="pms-freq weekly">MINGGUAN</span></td><td>Helm response time, oil pressure, pump sound</td><td>SOLAS Chapter II-1</td></tr>
+        <tr><td>Bilge System</td><td>Level alarm test</td><td><span class="pms-freq weekly">MINGGUAN</span></td><td>Bilge level, pump start, OWS readiness</td><td>MARPOL Annex I</td></tr>
+        <tr><td>Ballast System</td><td>Valve & pump check</td><td><span class="pms-freq monthly">BULANAN</span></td><td>Valve condition, pump discharge, pipe corrosion</td><td>BWM Convention</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div id="pms-preventive" class="tab-content">
+    <div class="jsa-table-wrap">
+    <table class="pms-table">
+      <thead><tr><th>PERALATAN</th><th>PEKERJAAN</th><th>INTERVAL</th><th>SPARE PART YANG DISIAPKAN</th></tr></thead>
+      <tbody>
+        <tr><td>Main Engine – Cylinder Head</td><td>Overhaul, valve grinding, injector check</td><td><span class="pms-freq annual">RUNNING HRS</span></td><td>Valve seat, O-ring, gasket set, injector nozzle</td></tr>
+        <tr><td>Main Engine – Lube Oil</td><td>Oil change & filter replacement</td><td><span class="pms-freq monthly">500-1000 HRS</span></td><td>Filter cartridge, oil drum (SAE 40/50 CC)</td></tr>
+        <tr><td>Generator – Alternator</td><td>Brush replacement, bearing lubrication</td><td><span class="pms-freq annual">TAHUNAN</span></td><td>Carbon brush, bearing, coupling gasket</td></tr>
+        <tr><td>Fuel Oil Purifier</td><td>Bowl cleaning, disc check</td><td><span class="pms-freq monthly">200 HRS</span></td><td>O-ring set, gravity disc, nozzle</td></tr>
+        <tr><td>Boiler – Burner</td><td>Nozzle cleaning, tip replacement</td><td><span class="pms-freq monthly">BULANAN</span></td><td>Nozzle tip, electrode, igniter</td></tr>
+        <tr><td>Cooler – SW Cooler</td><td>Tube cleaning (zinc anode)</td><td><span class="pms-freq monthly">6 BULANAN</span></td><td>Zinc anode, gasket, tube brush</td></tr>
+        <tr><td>Air Compressor</td><td>Valve plate, piston ring overhaul</td><td><span class="pms-freq annual">TAHUNAN</span></td><td>Valve plate set, piston ring, o-ring kit</td></tr>
+        <tr><td>Fresh Water Generator</td><td>Scale cleaning, ejector check</td><td><span class="pms-freq monthly">3 BULANAN</span></td><td>Scale remover chemical, ejector nozzle</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div id="pms-predictive" class="tab-content">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 16px;">
+      <div class="tool-card">
+        <div class="tool-name">Vibration Analysis</div>
+        <div class="tool-eng-name">Condition Monitoring</div>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7;">Mengukur getaran bearing, poros, dan komponen bergerak untuk mendeteksi kerusakan sebelum terjadi failure. Digunakan pada main engine, generator, dan semua pompa utama.</p>
+        <div style="margin-top: 12px; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--accent-blue);">Alat: Fluke 810 · SKF CMVL · Bently Nevada</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Oil Analysis</div>
+        <div class="tool-eng-name">Tribology Monitoring</div>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7;">Analisa sampel lube oil untuk mendeteksi kandungan logam, kontaminasi air, dan penurunan kualitas oil. Menentukan waktu penggantian oli yang optimal.</p>
+        <div style="margin-top: 12px; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--accent-blue);">Lab: Wärtsilä Oil Lab · Shell LubeAnalyst · Castrol ILSAC</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Thermal Imaging</div>
+        <div class="tool-eng-name">Infrared Thermography</div>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7;">Kamera infrared untuk mendeteksi hotspot pada panel listrik, motor, dan sistem perpipaan. Sangat efektif untuk preventive sebelum terjadi kebakaran.</p>
+        <div style="margin-top: 12px; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--accent-blue);">Alat: FLIR E85 · Testo 872 · Optris PI</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Ultrasonic Testing</div>
+        <div class="tool-eng-name">NDT Inspection</div>
+        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.7;">Deteksi kebocoran tekanan, kavitasi pompa, dan keretakan material menggunakan ultrasound. Tidak merusak komponen yang diperiksa.</p>
+        <div style="margin-top: 12px; font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--accent-blue);">Alat: Sonatest · GE Sensing · SDT Instruments</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pms-calibration" class="tab-content">
+    <div class="jsa-table-wrap">
+    <table class="pms-table">
+      <thead><tr><th>INSTRUMEN</th><th>METODE KALIBRASI</th><th>INTERVAL</th><th>STANDAR ACUAN</th><th>TOLERANSI</th></tr></thead>
+      <tbody>
+        <tr><td>Pressure Gauge</td><td>Dead weight tester / reference gauge</td><td><span class="pms-freq annual">TAHUNAN</span></td><td>ISO 5171, ASME B40.100</td><td>±1% FS</td></tr>
+        <tr><td>Thermometer / RTD</td><td>Comparison bath method</td><td><span class="pms-freq annual">TAHUNAN</span></td><td>IEC 60751</td><td>±0.5°C</td></tr>
+        <tr><td>Flow Meter</td><td>Volumetric comparison</td><td><span class="pms-freq annual">TAHUNAN</span></td><td>ISO 4185</td><td>±1.5% reading</td></tr>
+        <tr><td>Safety Relief Valve</td><td>Bench test, set pressure check</td><td><span class="pms-freq annual">2 TAHUNAN</span></td><td>API 527, ASME Sec VIII</td><td>±3% set pressure</td></tr>
+        <tr><td>Level Gauge</td><td>Reference level comparison</td><td><span class="pms-freq annual">TAHUNAN</span></td><td>API MPMS</td><td>±5mm</td></tr>
+        <tr><td>Alarm System (EAL)</td><td>Functional test per point</td><td><span class="pms-freq monthly">3 BULANAN</span></td><td>IEC 60654, IACS Req E</td><td>100% functional</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: TROUBLESHOOTING -->
+<section id="s7" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 07</div>
+    <h2 class="section-title">Troubleshooting <span>Master System</span></h2>
+    <p class="section-desc">Panduan troubleshooting berbasis logika: Symptom → Diagnosis → Cause → Solution. Klik setiap kasus untuk melihat langkah pemecahan masalah.</p>
+  </div>
+  <div id="tsContainer">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 8: CASE STUDY -->
+<section id="s8" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 08</div>
+    <h2 class="section-title">Anomali &amp; Failure <span>Case Study</span></h2>
+    <p class="section-desc">Studi kasus nyata dari insiden di engine room: penyebab, cara deteksi, solusi, dan langkah pencegahan agar tidak terulang.</p>
+  </div>
+  <div id="caseContainer">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 9: RISK MITIGATION -->
+<section id="s9" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 09</div>
+    <h2 class="section-title">Mitigasi <span>Risiko</span> Engine Room</h2>
+    <p class="section-desc">Identifikasi bahaya dan langkah mitigasi untuk lima risiko utama di engine room kapal modern.</p>
+  </div>
+  <div class="risk-grid" id="riskGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 10: JSA -->
+<section id="s10" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 10</div>
+    <h2 class="section-title">Job Safety <span>Analysis (JSA)</span></h2>
+    <p class="section-desc">JSA terstruktur untuk pekerjaan berisiko tinggi di engine room. Setiap pekerjaan wajib memiliki JSA yang disetujui sebelum dimulai.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('jsa','panel',this)">PANEL LISTRIK</button>
+    <button class="tab-btn" onclick="switchTab('jsa','pompa',this)">POMPA</button>
+    <button class="tab-btn" onclick="switchTab('jsa','boiler',this)">BOILER</button>
+    <button class="tab-btn" onclick="switchTab('jsa','fuel',this)">FUEL SYSTEM</button>
+  </div>
+
+  <div id="jsa-panel" class="tab-content active">
+    <div class="jsa-table-wrap">
+    <table class="jsa-table">
+      <thead><tr><th>LANGKAH PEKERJAAN</th><th>BAHAYA (HAZARD)</th><th>RISK LEVEL</th><th>TINDAKAN PENGENDALIAN (CONTROL)</th></tr></thead>
+      <tbody>
+        <tr><td>Isolasi power / LOTO</td><td>Energi tersimpan, arc flash</td><td><span class="risk-badge risk-high">HIGH</span></td><td>LOTO procedure, test & prove dead, PPE ARC flash (cal/cm²)</td></tr>
+        <tr><td>Buka panel door</td><td>Sisa tegangan, sharp edges</td><td><span class="risk-badge risk-med">MEDIUM</span></td><td>Voltage tester sebelum pegang, gloves insulasi, proper stance</td></tr>
+        <tr><td>Pembersihan busbar</td><td>Debu konduktif, slip</td><td><span class="risk-badge risk-med">MEDIUM</span></td><td>Non-conductive brush, vacuum, dry environment confirmed</td></tr>
+        <tr><td>Penggantian komponen</td><td>Wrong installation, re-energize</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Pastikan rating sesuai, cek polaritas, torque bolt sesuai spec</td></tr>
+        <tr><td>Re-energize & test</td><td>Short circuit, overload</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Semua personil clear, distant standing, observe instrument saat energize</td></tr>
+        <tr><td>Dokumentasi & close-up</td><td>Panel tidak tertutup rapat</td><td><span class="risk-badge risk-low">LOW</span></td><td>Check semua baut, integritas seal, update logbook</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div id="jsa-pompa" class="tab-content">
+    <div class="jsa-table-wrap">
+    <table class="jsa-table">
+      <thead><tr><th>LANGKAH PEKERJAAN</th><th>BAHAYA (HAZARD)</th><th>RISK LEVEL</th><th>TINDAKAN PENGENDALIAN</th></tr></thead>
+      <tbody>
+        <tr><td>Isolasi pompa & valve</td><td>Tekanan residual, fluid panas</td><td><span class="risk-badge risk-high">HIGH</span></td><td>LOTO, drain & vent, confirm pressure 0 dengan gauge</td></tr>
+        <tr><td>Buka casing pompa</td><td>Fluid sisa, benda berat jatuh</td><td><span class="risk-badge risk-med">MEDIUM</span></td><td>Wadah penampung, body harness jika overhead, safety shoes</td></tr>
+        <tr><td>Pemeriksaan impeller</td><td>Sharp edge, kavitasi damage</td><td><span class="risk-badge risk-low">LOW</span></td><td>Safety gloves, torch, cek erosion & balance</td></tr>
+        <tr><td>Penggantian mechanical seal</td><td>Skin irritation (fluid)</td><td><span class="risk-badge risk-med">MEDIUM</span></td><td>Chemical resistant gloves, MSDS fluid tersedia</td></tr>
+        <tr><td>Reassembly & alignment</td><td>Misalignment menyebabkan vibration</td><td><span class="risk-badge risk-med">MEDIUM</span></td><td>Dial gauge alignment, coupling torque per spec, record</td></tr>
+        <tr><td>Running test</td><td>Leak, overheating, vibration tinggi</td><td><span class="risk-badge risk-med">MEDIUM</span></td><td>Monitor 30 menit pertama, siapkan emergency stop</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div id="jsa-boiler" class="tab-content">
+    <div class="jsa-table-wrap">
+    <table class="jsa-table">
+      <thead><tr><th>LANGKAH PEKERJAAN</th><th>BAHAYA</th><th>RISK LEVEL</th><th>PENGENDALIAN</th></tr></thead>
+      <tbody>
+        <tr><td>Cool-down & depressurize</td><td>Steam residual, high temp surface</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Pastikan pressure 0 bar, temp <50°C, gunakan heat-resistant gloves</td></tr>
+        <tr><td>Buka manhole / handhole</td><td>Steam/water blow, toxic gas</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Stand clear saat membuka, gas detector O2/CO, confined space permit</td></tr>
+        <tr><td>Internal inspection</td><td>Confined space, low O2</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Confined Space Entry Permit, BA set standby, buddy system</td></tr>
+        <tr><td>Chemical cleaning</td><td>Chemical burns, fumes</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Full face shield, acid-resistant suit, MSDS reviewed, ventilation</td></tr>
+        <tr><td>Hydraulic pressure test</td><td>Sudden rupture, high pressure water</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Test pressure 1.5× working pressure, semua personil clear, gradual pressurize</td></tr>
+        <tr><td>Light up & commissioning</td><td>Boiler explosion jika procedure salah</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Pre-purge 5 menit, water level confirmed, safety valve tested</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div id="jsa-fuel" class="tab-content">
+    <div class="jsa-table-wrap">
+    <table class="jsa-table">
+      <thead><tr><th>LANGKAH PEKERJAAN</th><th>BAHAYA</th><th>RISK LEVEL</th><th>PENGENDALIAN</th></tr></thead>
+      <tbody>
+        <tr><td>Isolasi fuel line</td><td>Fuel panas bertekanan, fire hazard</td><td><span class="risk-badge risk-high">HIGH</span></td><td>LOTO, no naked flame, drain ke waste tank, grounding</td></tr>
+        <tr><td>Pembersihan filter</td><td>Fuel spill, vapour</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Ventilasi, EEX equipment only, fire extinguisher CO2 standby</td></tr>
+        <tr><td>Penggantian fuel pipe</td><td>Hot work adjacent, static electricity</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Hot Work Permit jika diperlukan, bonding & grounding, anti-static gloves</td></tr>
+        <tr><td>Purging fuel system</td><td>Air pocket, priming failure</td><td><span class="risk-badge risk-med">MEDIUM</span></td><td>Priming sequence per maker manual, monitor pressure gauge</td></tr>
+        <tr><td>Pressure test setelah perbaikan</td><td>Sudden leak, ignition</td><td><span class="risk-badge risk-high">HIGH</span></td><td>Hydraulic test (no fuel), periksa semua connection sebelum fuel admitted</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11: ROLE ENGINEER -->
+<section id="s11" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 11</div>
+    <h2 class="section-title">Role Engineer <span>di Kapal</span></h2>
+    <p class="section-desc">Hierarki dan tanggung jawab departemen mesin dari Cadet hingga Chief Engineer, sesuai STCW Convention dan ISM Code.</p>
+  </div>
+
+  <div class="rank-timeline">
+    <div class="rank-item">
+      <div class="rank-name">CHIEF ENGINEER</div>
+      <div class="rank-title">Kepala Kamar Mesin</div>
+      <div class="rank-duties"><ul>
+        <li>Bertanggung jawab penuh atas seluruh departemen mesin dan operasional engine room</li>
+        <li>Mengelola anggaran bunker, spare part, dan biaya operasional mesin</li>
+        <li>Menandatangani semua dokumen PMS, SMS, dan laporan ke perusahaan</li>
+        <li>Koordinasi dengan Master terkait propulsi dan aspek teknis kapal</li>
+        <li>Memastikan kepatuhan terhadap MARPOL, SOLAS, ISM Code, dan regulasi port state</li>
+      </ul></div>
+    </div>
+    <div class="rank-item">
+      <div class="rank-name">2ND ENGINEER</div>
+      <div class="rank-title">Second Engineer</div>
+      <div class="rank-duties"><ul>
+        <li>Supervisi harian engine room dan semua pekerjaan maintenance</li>
+        <li>Bertanggung jawab atas main engine dan auxiliary systems</li>
+        <li>Membuat dan mengeksekusi PMS schedule</li>
+        <li>Memimpin overhaul dan pekerjaan major repair</li>
+        <li>Pengawasan bahan bakar, pelumas, dan consumable lainnya</li>
+      </ul></div>
+    </div>
+    <div class="rank-item">
+      <div class="rank-name">3RD ENGINEER</div>
+      <div class="rank-title">Third Engineer</div>
+      <div class="rank-duties"><ul>
+        <li>Bertanggung jawab atas boiler, fuel system, dan sistem bilge</li>
+        <li>Memimpin watchkeeping shift sesuai STCW A-III/1</li>
+        <li>Operasional dan maintenance boiler (water treatment, combustion)</li>
+        <li>Maintenance pompa bilge, ballast, dan fire pump</li>
+        <li>Laporan daily log dan pengisian bahan bakar (bunkering)</li>
+      </ul></div>
+    </div>
+    <div class="rank-item">
+      <div class="rank-name">4TH ENGINEER</div>
+      <div class="rank-title">Fourth Engineer</div>
+      <div class="rank-duties"><ul>
+        <li>Bertanggung jawab atas purifier, FW generator, dan sistem pendingin</li>
+        <li>Watchkeeping dan monitoring engine room instruments</li>
+        <li>Operasional dan cleaning fuel oil & lube oil purifier</li>
+        <li>Maintenance sistem refrigerasi dan HVAC</li>
+        <li>Backup watchkeeping dan pekerjaan rutin harian</li>
+      </ul></div>
+    </div>
+    <div class="rank-item">
+      <div class="rank-name">ENGINE CADET</div>
+      <div class="rank-title">Taruna Mesin</div>
+      <div class="rank-duties"><ul>
+        <li>Observasi dan pembelajaran semua sistem engine room secara langsung</li>
+        <li>Membantu officer dalam pekerjaan maintenance dan watchkeeping</li>
+        <li>Mengisi STCW Cadet Record Book – semua kompetensi harus terdokumentasi</li>
+        <li>Belajar membaca manual book, P&ID diagram, dan troubleshooting guide</li>
+        <li>Dilarang mengoperasikan sistem tanpa pengawasan officer – safety first</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 12: FAQ -->
+<section id="s12" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 12</div>
+    <h2 class="section-title">FAQ <span>Real Operation</span></h2>
+    <p class="section-desc">Pertanyaan yang paling sering ditanyakan oleh taruna dan junior engineer, dijawab berdasarkan pengalaman nyata di atas kapal.</p>
+  </div>
+  <div id="faqContainer">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 13: SELF LEARNING -->
+<section id="s13" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 13</div>
+    <h2 class="section-title">Self Learning <span>System</span></h2>
+    <p class="section-desc">Sistem pembelajaran mandiri untuk taruna: memanfaatkan AI, manual book, internet, dan datasheet untuk penguasaan teori secara independent.</p>
+  </div>
+
+  <div class="self-learn-grid" id="slGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION 14: DOWNLOAD CENTER -->
+<section id="s14" class="fade-up">
+  <div class="inline-author">Rafael Sukirno, CE</div>
+  <div class="section-header">
+    <div class="section-num">// SEKSI 14</div>
+    <h2 class="section-title">Download <span>Center</span></h2>
+    <p class="section-desc">Template dan panduan siap pakai untuk kegiatan operasional dan maintenance di atas kapal.</p>
+  </div>
+
+  <div class="download-grid" id="dlGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-author">Rafael Sukirno, CE</div>
+  <div class="footer-sub">Marine Engineer &amp; Maritime Vocational Educator</div>
+  <div class="footer-sub" style="margin-top: 4px;">Politeknik Pelayaran Surabaya · Universitas Hang Tuah Surabaya</div>
+  <div class="footer-sub" style="margin-top: 4px; opacity: 0.5;">Marine Engineering Practical Systems: Mechanical, Electrical &amp; Control Systems di Kapal Modern · 2025</div>
+</footer>
+
+</div><!-- end main -->
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ========================
+// DATA
+// ========================
+
+const erSystems = [
+  { id:'me', icon:'⚙️', name:'Main Engine', code:'ME-01', desc:'Sistem propulsi utama kapal', comps:['Cylinder block & head','Crankshaft & camshaft','Fuel injection system','Turbocharger','Cooling jacket','Exhaust system'], params:'RPM: 80-120 rpm (slow speed), Power: 5,000–80,000 kW, SFOC: 155–170 g/kWh', makers:'Wärtsilä, MAN Energy Solutions, Mitsubishi' },
+  { id:'gen', icon:'⚡', name:'Generator', code:'GEN-01', desc:'Sumber daya listrik utama kapal', comps:['Diesel prime mover','Alternator (AC generator)','Automatic Voltage Regulator','Governor system','Excitation system','Bus bar & switchboard'], params:'Output: 440V / 60Hz / 3-phase, Power: 500–3,000 kW, PF: 0.8 lagging', makers:'Caterpillar, Wärtsilä, Cummins, ABB' },
+  { id:'boiler', icon:'🔥', name:'Boiler', code:'BLR-01', desc:'Pembangkit uap untuk auxiliary', comps:['Furnace & burner','Steam drum','Water drum','Superheater','Economizer','Safety valve'], params:'Steam pressure: 5–7 bar (auxiliary), Temp: 165°C, Capacity: 500–2,000 kg/hr', makers:'Aalborg Industries, Miura, Cleaver-Brooks, Kangrim' },
+  { id:'fuel', icon:'🛢️', name:'Fuel System', code:'FO-01', desc:'Sistem penyimpanan & pengolahan bahan bakar', comps:['Heavy fuel oil (HFO) tanks','MDO/MGO tanks','Settling tank','Service tank','Purifier / separator','Fuel heater','Viscosity controller'], params:'HFO viscosity: 380–700 cSt (before purifier), 12–14 cSt (at injector), Temp: 120–135°C', makers:'Alfa Laval, GEA Westfalia, Mitsubishi' },
+  { id:'lube', icon:'🔵', name:'Lube Oil System', code:'LO-01', desc:'Sistem pelumasan mesin induk & auxiliary', comps:['Sump tank','LO pump (main & standby)','LO cooler','LO purifier','Fine filter','Priming pump','LO separator'], params:'Pressure: 3–5 bar, Temp before cooler: 55–65°C, after cooler: 40–45°C, Grade: SAE 30-50 CC', makers:'Shell, Mobil, Castrol, Total' },
+  { id:'cool', icon:'💧', name:'Cooling System', code:'CW-01', desc:'Sistem pendinginan mesin dan equipment', comps:['Central cooler','Sea water pump','Fresh water pump','Thermostat valve','Expansion tank','Header tank','De-aerating tank'], params:'SW temp: ambient +5°C, FW temp (HT): 80–85°C, FW temp (LT): 35–40°C', makers:'Alfa Laval, Kelvion, SWEP' },
+  { id:'air', icon:'💨', name:'Air System', code:'AS-01', desc:'Sistem udara bertekanan untuk starting & control', comps:['Air compressor (main & emergency)','Main air bottle (30 bar)','Control air reducer','Starting air valve','Pneumatic control system'], params:'Starting air: 30 bar, Control air: 7–8 bar, Instrument air: 5–6 bar', makers:'Hamworthy, Sperre, Tanabe, Sauer' },
+  { id:'ballast', icon:'⚓', name:'Ballast System', code:'BLS-01', desc:'Sistem trim dan stabilitas kapal', comps:['Ballast pump','Ballast tanks','Remote operated valves','Ballast water treatment (BWT)','Manifold & distribution pipe'], params:'Pump capacity: 500–3,000 m³/hr, Treatment: UV + electrochlorination, Regulation: BWM Convention', makers:'Alfa Laval PureBallast, OceanSaver, Wartsila Aquarius' },
+  { id:'fw', icon:'🚿', name:'Fresh Water System', code:'FW-01', desc:'Produksi dan distribusi air tawar', comps:['Fresh water generator (FWG)','Hydrophore tank','Distillate pump','Sanitary pump','Domestic water heater'], params:'FWG capacity: 10–50 ton/day, Salinometer: <2 ppm NaCl, SW inlet: 60–70°C (from main engine)', makers:'Alfa Laval, PMAX, Ocean Engineering' },
+  { id:'steer', icon:'🚢', name:'Steering System', code:'STG-01', desc:'Sistem kemudi kapal', comps:['Hydraulic pump unit','Steering gear (ram/rotary vane)','Tiller','Feedback unit','Autopilot interface','Emergency steering'], params:'Rudder angle: ±35°, Helm-to-helm time: ≤28 sec (SOLAS), HP: 150–500 bar', makers:'Rolls-Royce, Wärtsilä, MacGregor, Kongsberg' },
+  { id:'hvac', icon:'❄️', name:'HVAC System', code:'HV-01', desc:'Pendinginan udara dan ventilasi kapal', comps:['Centrifugal refrigeration unit','Air handling unit (AHU)','Fan coil unit','Supply & exhaust fan','Ductwork system','Chilled water pump'], params:'Ambient design: 35°C, Cabin temp: 22–24°C, Refrigerant: R-407C / R-134a, Capacity: 200–500 kW', makers:'Carrier, Daikin Marine, Heinen & Hopman, York' },
+  { id:'fire', icon:'🔴', name:'Fire System', code:'FF-01', desc:'Sistem pemadam kebakaran di kapal', comps:['Fire main & water mist','CO2 total flooding','Foam system (engine room)','Sprinkler system','Fire detection (smoke/heat)','Emergency fire pump'], params:'Fire main pressure: 7 bar min, CO2 flooding: 85% volume, SOLAS required suppression time: <5 min', makers:'Marioff HI-FOG, Angus Fire, Siemens, Hochiki' },
+];
+
+const equipment = [
+  { name:'Main Engine – Wärtsilä 6RT-flex60C', cat:'Propulsi', fn:'Menghasilkan daya dorong kapal melalui pembakaran HFO di dalam silinder, menggerakkan baling-baling melalui crankshaft', loc:'Engine room – centerline', param:'Power: 18,060 kW, RPM: 102, SFOC: 165 g/kWh', brand:'Wärtsilä', maint:'Running hours inspection tiap 3,000 hrs, overhaul tiap 24,000 hrs', trouble:'High exhaust temp: cek injector & turbocharger. Low RPM: cek governor & fuel pressure', spare:'Injector nozzle, piston ring set, cylinder liner, connecting rod bearing' },
+  { name:'Diesel Generator – CAT 3516C', cat:'Kelistrikan', fn:'Menghasilkan listrik 440V/60Hz untuk semua konsumen listrik di kapal melalui alternator yang diputar oleh diesel engine', loc:'Engine room – generator flat', param:'Power: 2,000 ekW, Voltage: 440V, Freq: 60Hz, PF: 0.8', brand:'Caterpillar', maint:'Oil & filter tiap 250 hrs, overspeed test tiap 6 bulan, load test tiap minggu', trouble:'Overvoltage: cek AVR. Frequency drop: cek governor. Overload: cek beban konsumen', spare:'Air filter, oil filter, fuel filter, injector set, AVR module' },
+  { name:'Turbocharger – ABB A175-L', cat:'Propulsi', fn:'Meningkatkan tekanan udara masuk ke silinder (scavenging air) sehingga pembakaran lebih sempurna dan daya mesin meningkat', loc:'Atas main engine (exhaust side)', param:'Boost pressure: 3.5–4 bar, Inlet temp: 35–45°C, Speed: 8,000–15,000 rpm', brand:'ABB Marine', maint:'Washing compressor & turbine tiap 250 hrs, bearing inspection tiap 8,000 hrs', trouble:'High exhaust back pressure: dirty turbine side. Surging: dirty compressor side / high load transient', spare:'Bearing set, seal ring, nozzle ring, compressor wheel' },
+  { name:'Fuel Oil Purifier – Alfa Laval S-841', cat:'Bahan Bakar', fn:'Memisahkan air dan kotoran dari heavy fuel oil (HFO) sebelum masuk ke mesin menggunakan gaya sentrifugal', loc:'Purifier room / FO treatment area', param:'Capacity: 3,500 L/hr, Bowl speed: 6,000–7,500 rpm, Temp: 98°C', brand:'Alfa Laval', maint:'Bowl cleaning tiap 200 hrs, disc check tiap 1,000 hrs', trouble:'Poor separation: cek gravity disc size & bowl speed. Overflow: cek back pressure valve', spare:'O-ring set, gravity disc, paring disc, top disc, bowl hood' },
+  { name:'Lube Oil Purifier – GEA Westfalia OSC 15', cat:'Pelumasan', fn:'Memisahkan air dan partikel logam dari lube oil main engine untuk menjaga kualitas pelumas', loc:'Purifier room', param:'Capacity: 2,000 L/hr, Bowl speed: 7,200 rpm, Temp: 90–95°C', brand:'GEA Westfalia', maint:'Bowl cleaning tiap 150–200 hrs, seal check tiap 500 hrs', trouble:'High water content: cek water seal & bowl temperature. Vibration: cek bowl balance', spare:'Water paring disc, gravity disc, O-ring kit, bowl disc set' },
+  { name:'Main Seawater Pump – Grundfos BM Series', cat:'Pendinginan', fn:'Memompa air laut dari sea chest untuk mendinginkan central cooler, fresh water cooler, dan kondenser AC', loc:'Engine room bilge / sea water flat', param:'Capacity: 800 m³/hr, Head: 25 m, Power: 75 kW, Temp: max 35°C', brand:'Grundfos / Worthington', maint:'Mechanical seal tiap 6,000–8,000 hrs, impeller inspection tiap tahunan', trouble:'Low discharge pressure: cek sea chest strainer / impeller erosion. Vibration: cek alignment', spare:'Mechanical seal, impeller, wear ring, shaft coupling' },
+  { name:'Fresh Water Cooling Pump – KSB Etanorm', cat:'Pendinginan', fn:'Sirkulasi fresh water untuk pendinginan internal main engine (jacket cooling water)', loc:'Engine room – pump flat', param:'Capacity: 600 m³/hr, Head: 20 m, Temp: 70–90°C', brand:'KSB Marine', maint:'Mechanical seal tiap 6,000 hrs, bearing lubrication tiap 2,000 hrs', trouble:'Overheating ME: cek pump pressure & thermostat valve. Leak: cek mechanical seal', spare:'Mechanical seal, bearing, impeller, wear ring' },
+  { name:'Boiler – Aalborg AQ-2', cat:'Boiler', fn:'Menghasilkan steam saturated untuk system heating: fuel oil heating, HFO service tank, steam tracing, fresh water heating', loc:'Engine room – upper flat', param:'Steam pressure: 7 bar g, Capacity: 1,800 kg/hr steam, Burner: HFO/MGO', brand:'Aalborg Industries', maint:'Safety valve test tiap 6 bulan, water treatment daily, soot blowing mingguan', trouble:'Low water level: cek feed water valve & pump. High pressure: cek burner control', spare:'Safety valve, feed water valve, burner nozzle tip, water gauge glass' },
+  { name:'Air Compressor – Hamworthy 30 Bar', cat:'Udara', fn:'Mengisi botol angin (air bottle) 30 bar untuk starting main engine dan auxiliary engine', loc:'Engine room', param:'Working pressure: 30 bar, Capacity: 120 m³/hr free air, Power: 45 kW, Stages: 3', brand:'Hamworthy / Tanabe', maint:'Valve plate tiap 2,000 hrs, piston ring tiap 4,000 hrs, oil change tiap 500 hrs', trouble:'Slow charging: cek valve plate condition. Oil carry over: cek piston ring', spare:'Valve plate set, piston ring, oil filter, inter-cooler pressure relief valve' },
+  { name:'Central Cooler – Alfa Laval M30-BFG', cat:'Pendinginan', fn:'Menukar panas antara seawater dan freshwater untuk mendinginkan semua sistem fresh water cooling', loc:'Engine room – cooler flat', param:'FW side: 85→40°C, SW side: 28→45°C, Heat transfer: 3,500 kW', brand:'Alfa Laval', maint:'Zinc anode tiap 3 bulan, plate cleaning tiap 6 bulan, pressure test tahunan', trouble:'High FW temp out: fouling pada plate / low SW flow. Seawater contamination: plate crack', spare:'Gasket set, zinc anode, pressure gauge, plate pack' },
+  { name:'Fresh Water Generator – Alfa Laval JWP-26-C200', cat:'Pendinginan', fn:'Menghasilkan fresh water dari air laut dengan memanfaatkan panas jacket cooling water main engine (evaporation method)', loc:'Engine room', param:'Capacity: 26 ton/day, Salinometer: <2 ppm, Operating vacuum: 0.93 bar', brand:'Alfa Laval', maint:'Scale cleaning tiap 3 bulan, ejector nozzle check tiap bulan, salinometer calibration tahunan', trouble:'Low production: cek vacuum, jacket water temp, SW flow. High salinity: cek ejector', spare:'Ejector nozzle, salinometer cell, fresh water pump seal, demister pad' },
+  { name:'Steering Gear – Rolls-Royce Tenfjord RV-200', cat:'Propulsi', fn:'Menggerakkan kemudi kapal sesuai perintah dari wheelhouse, menggunakan sistem hidraulik', loc:'Steering gear room – stern', param:'Working pressure: 200 bar, Cylinder: 4 ram, SOLAS time: <28 sec heel to heel', brand:'Rolls-Royce', maint:'Oil change tahunan, seal check tiap 3 bulan, filter tiap bulan', trouble:'Sluggish response: cek hydraulic pressure & oil level. Deviation: cek feedback unit', spare:'Hydraulic seal kit, solenoid valve, filter element, relief valve' },
+  { name:'Emergency Fire Pump – Nikkiso NMHVS', cat:'Keselamatan', fn:'Pompa pemadam darurat yang beroperasi independen dari main power, digerakkan diesel tersendiri – wajib SOLAS', loc:'Above collision bulkhead / remote location dari engine room', param:'Capacity: min 25 m³/hr, Pressure: 7 bar, Sumber: independent diesel motor', brand:'Nikkiso / Wartsila', maint:'Weekly test run, monthly full load test, fuel level daily', trouble:'Tidak start: cek battery starter / fuel / air filter diesel motor', spare:'Diesel engine filter set, starter motor, impeller' },
+  { name:'Bilge Pump – Hamworthy BH-450', cat:'Ballast', fn:'Memompa bilge water dari bilge well engine room ke OWS atau ke bilge holding tank untuk diproses', loc:'Engine room bilge level', param:'Capacity: 450 m³/hr, Head: 30 m, Compliance: MARPOL Annex I', brand:'Hamworthy', maint:'Strainer cleaning mingguan, seal check 6 bulanan', trouble:'Tidak prime: cek suction strainer / foot valve. Low discharge: cek impeller wear', spare:'Mechanical seal, foot valve, suction strainer, impeller' },
+  { name:'OWS (Oil Water Separator) – Facet PCM 15/2.5', cat:'Keselamatan', fn:'Memisahkan oil dari bilge water sebelum dibuang ke laut agar kandungan oil <15 ppm sesuai MARPOL Annex I Regulation 14', loc:'Engine room', param:'Capacity: 15 m³/hr, Outlet: <15 ppm oil content, Monitor: ORB entry required', brand:'Facet / Marinfloc / RWO', maint:'Coalescer element tiap 6 bulan, monitor calibration tahunan, clean bowl tiap 500 hrs', trouble:'High oil content out: cek coalescer element. Bypass valve: inspeksi dan record ORB', spare:'Coalescer element, oil content meter probe, solenoid valve, diaphragm pump' },
+  { name:'AVR (Automatic Voltage Regulator)', cat:'Kelistrikan', fn:'Mengatur tegangan output generator tetap stabil pada 440V ±1% meskipun beban berubah-ubah', loc:'Generator control panel (MCC)', param:'Setpoint: 440V, Regulation: ±1%, Response time: <200ms', brand:'Basler, Stamford, Leroy-Somer', maint:'Visual inspection dan cleaning tiap overhaul, functional test tiap 6 bulan', trouble:'Voltage hunting: cek stability setting. No voltage: cek excitation circuit dan diode bridge', spare:'AVR module, diode bridge, sensing fuse, trimmer resistor' },
+  { name:'Governor – Woodward ProAct Digital', cat:'Kontrol', fn:'Mengatur kecepatan (RPM) diesel generator agar tetap 1,800 rpm untuk frekuensi 60Hz meskipun beban berubah', loc:'Generator engine – governor housing', param:'Speed setting: 1,800 rpm ±0.25%, Response: isochronous control', brand:'Woodward', maint:'Functional test tiap 500 hrs, actuator check tiap overhaul', trouble:'Speed hunting: cek gain setting. RPM drop on load: cek actuator response', spare:'Governor module, actuator, linkage assembly, speed pick-up sensor' },
+  { name:'PLC Engine Room Monitoring – Kongsberg K-Chief 600', cat:'Kontrol', fn:'Sistem monitoring dan alarm terpusat seluruh parameter engine room, IAS (Integrated Automation System)', loc:'Engine control room (ECR)', param:'I/O: 5,000+ points, Protocols: Modbus, NMEA, OPC-UA, Redundant processor', brand:'Kongsberg Maritime', maint:'Server backup tiap bulan, UPS battery tiap 2 tahun, I/O card cleaning tiap overhaul', trouble:'Lost signal: cek fieldbus / transmitter power. Alarm storm: cek setpoint dan priority', spare:'I/O card, UPS battery, touchscreen, field junction box' },
+  { name:'Hydraulic Power Pack – Rexroth A10VO', cat:'Propulsi', fn:'Menghasilkan tekanan hidraulik untuk menggerakkan cargo crane, hatch cover, mooring winch, dan steering gear', loc:'Engine room / hydraulic room', param:'Pressure: 250–350 bar, Flow: 100–800 L/min, Fluid: ISO VG 46 mineral oil', brand:'Bosch Rexroth, Parker Hannifin', maint:'Filter tiap 500 hrs, oil change tiap tahunan, pressure relief valve test tiap 6 bulan', trouble:'Low pressure: cek relief valve & pump wear. Contamination: cek breather & filter', spare:'Filter element, seal kit, relief valve cartridge, pressure gauge' },
+  { name:'HVAC Refrigeration Unit – Carrier 30HXC', cat:'HVAC', fn:'Menghasilkan chilled water untuk distribusi ke air handling unit (AHU) seluruh kapal melalui siklus refrigerasi', loc:'Engine room – machinery space', param:'Capacity: 350 kW, Refrigerant: R-134a, Chilled water: 12→7°C, COP: 3.5', brand:'Carrier Marine, Daikin, Heinen & Hopman', maint:'Refrigerant charge check tiap 6 bulan, condenser cleaning tiap 3 bulan, filter dryer tiap 2 tahun', trouble:'Low cooling: cek refrigerant charge / condenser fouling. High head pressure: cek SW cooling', spare:'Filter dryer, expansion valve, pressure switch, refrigerant R-134a cylinder' },
+  { name:'Main Switchboard – ABB MNS Series', cat:'Kelistrikan', fn:'Panel distribusi listrik utama 440V yang mendistribusikan daya dari generator ke semua konsumen kapal', loc:'Engine control room (ECR)', param:'Voltage: 440V 3-phase, Bus bar: copper 3,000A, Short circuit: 50 kA', brand:'ABB Marine, Siemens, Schneider', maint:'Thermal scan tiap 6 bulan, torque check tiap tahunan, insulation test tiap 2 tahun', trouble:'Bus bar heating: cek connection torque / load imbalance. Trip breaker: cek overcurrent cause', spare:'MCCB, fuse, contactor, overload relay, indicating lamp' },
+  { name:'Fuel Viscosity Controller – Henschel Elektronik', cat:'Bahan Bakar', fn:'Mengukur dan mengontrol viskositas HFO secara otomatis dengan mengatur temperature steam/electric heating agar viskositas tepat di injector', loc:'Fuel line sebelum high pressure fuel pump', param:'Setpoint: 12–14 cSt, Temp range: 120–145°C, Control: PID automatic', brand:'Henschel, Kittiwake, Stork', maint:'Sensor calibration tiap 6 bulan, heating element check tiap 1,000 hrs', trouble:'Viscosity too high: heater failure / setpoint salah. Viscosity unstable: sensor fouled', spare:'Viscosity sensor, control board, solenoid valve, heating element' },
+  { name:'Incinerator – Teamtec OG 400C', cat:'Keselamatan', fn:'Membakar sampah padat kapal dan sludge oil dari purifier agar tidak dibuang ke laut (MARPOL compliance)', loc:'Engine room – upper deck / funnel area', param:'Capacity: 400,000 kcal/hr, Temp: 850°C+, Compliance: MARPOL Annex V & VI', brand:'Teamtec, Inciner8 Marine, Detegasa', maint:'Burner nozzle tiap 200 hrs, combustion chamber inspection tiap 6 bulan, refractory tiap 2 tahun', trouble:'Low combustion temp: cek burner / fuel pressure. Smoke: cek air supply & secondary chamber', spare:'Burner nozzle, refractory tile, thermocouple, solenoid valve' },
+  { name:'Sewage Treatment Plant – Hamworthy Biomaster 40', cat:'Keselamatan', fn:'Mengolah limbah sanitasi (black water & grey water) sebelum dibuang ke laut sesuai MARPOL Annex IV dan MEPC 227(64)', loc:'Engine room – lower flat', param:'Capacity: 40 persons, Standard: IMO MEPC 227(64) / MARPOL Annex IV, Coliform: <100/100ml', brand:'Hamworthy, Evac, Frank Mohn', maint:'Aeration check mingguan, chemical dosing monthly, sample test tiap 3 bulan', trouble:'High BOD output: cek aeration / bacteria culture. Overflow: cek level sensor', spare:'Aeration blower, level sensor, UV lamp, chemical dosing pump' },
+  { name:'Echo Sounder – Furuno FE-700', cat:'Navigasi Kamar Mesin', fn:'Mengukur kedalaman air di bawah kapal untuk keselamatan navigasi di perairan dangkal', loc:'Bridge & engine room remote display', param:'Range: 2–3,000 m, Frequency: 50/200 kHz, Resolution: 0.1 m', brand:'Furuno, JRC, Koden', maint:'Transducer cleaning tiap dry dock, calibration tahunan', trouble:'No reading: cek transducer / cable. Erratic reading: cek interference dari propeller', spare:'Transducer, display unit, signal cable' },
+  { name:'Oily Water Separator Monitor – Rivertrace OMD-24', cat:'Keselamatan', fn:'Mengukur kandungan oil dalam air yang akan dibuang ke laut, memastikan <15 ppm sesuai MARPOL – automatic stop jika melebihi batas', loc:'Inline discharge pipe OWS', param:'Measurement: 0–15 ppm, Alarm & auto-stop at 15 ppm, Response: <5 sec', brand:'Rivertrace, Ecoceane, Jowa', maint:'Cell cleaning tiap 3 bulan, calibration tiap 12 bulan dengan reference oil', trouble:'False alarm: cek cell fouled / air bubbles. No signal: cek power & sensor connection', spare:'Sensor cell, power supply board, solenoid valve, calibration oil standard' },
+];
+
+const controlSystems = [
+  { name:'Fuel Heater Control', where:'Fuel service line sebelum main engine', what:'Viskositas HFO (12-14 cSt) agar sempurna diinjeksikan', sensor:'Viscosity transmitter (Henschel), Temperature sensor PT100', actuator:'Steam control valve (Spirax Sarco), Electric heater', failure:['Viscosity sensor fouled → cleaning','Steam valve stuck → manual bypass','Control board malfunction → replace module','PT100 broken → replace sensor'] },
+  { name:'Boiler Water Level Control', where:'Auxiliary boiler – water drum', what:'Level air dalam drum boiler dijaga konstan untuk mencegah dry-firing', sensor:'Level transmitter (differential pressure type), Level gauge glass', actuator:'Feed water control valve (Samson), Feed water pump', failure:['DP transmitter line blocked → blow down','Control valve hunting → retune PID','Low level alarm tidak aktif → cek setpoint','Level gauge broken → replace glass tube'] },
+  { name:'Jacket Cooling Water Temp Control', where:'Main engine fresh water cooling circuit (HT loop)', what:'Temperature air pendingin jacket 80-85°C agar mesin tidak overheat atau terlalu dingin', sensor:'RTD PT100 di outlet jacket, Thermocouple backup', actuator:'3-way thermostat valve (Biral/Danfoss), Bypass valve', failure:['Thermostat valve stuck → overheating ME','PT100 drift → kalibrasi ulang','Bypass valve tidak menutup sempurna → hunting temp','Air pocket di system → de-aerate'] },
+  { name:'Engine Governor (Speed Control)', where:'Diesel generator & main engine', what:'Kecepatan RPM mesin dijaga konstan 1,800 rpm (gen) atau variable (ME) meskipun beban berubah', sensor:'Magnetic pick-up sensor (speed sensor pada flywheel)', actuator:'Fuel rack actuator (ProAct/Heinzmann), Electronic control unit', failure:['Speed hunting: cek gain & stability','RPM drop on load: cek actuator response','Loss of speed signal: cek pick-up gap & cable','Overspeed trip: cek overspeed governor & trip lever'] },
+  { name:'Generator Synchronization', where:'Main switchboard – paralleling section', what:'Sinkronisasi voltage, frekuensi, dan phase angle dua generator sebelum diparalelkan ke busbar', sensor:'Voltage transformer, Current transformer, Phase sequence meter', actuator:'AVR (Voltage), Governor (Freq), Auto-synchronizer unit', failure:['Out-of-phase closing → tripping kedua breaker','AVR hunting → stabilize excitation','Synchroscope tidak berputar → cek frekuensi difference','Breaker tidak menutup → cek spring mechanism'] },
+  { name:'Bilge High Level Alarm', where:'Bilge well engine room port/starboard', what:'Level bilge water di engine room, alarm & pump auto-start jika level tinggi', sensor:'Float switch (high-high level), Ultrasonic level sensor', actuator:'Bilge pump (auto-start), Solenoid valve untuk routing', failure:['False alarm: float switch terjebak → clean','Pump tidak auto-start: cek relay & starter','Level tidak turun: cek suction strainer → clean','Alarm buzzer tidak bunyi: cek sounder circuit'] },
+];
+
+const instruments = [
+  { name:'Pressure Transmitter', eng:'4-20mA Pressure Transmitter', type:'DP/Gauge/Absolute', range:'0–600 bar (tergantung aplikasi)', principle:'Kapasitansi atau strain gauge diaphragm mengkonversi tekanan menjadi sinyal 4-20mA', calibration:'Dead weight tester atau reference calibrator (Fluke 718). Adjust zero & span. Toleransi ±1% FS', brands:'Yokogawa EJA series, Rosemount 3051, Endress+Hauser Cerabar', apps:'Lube oil pressure, fuel oil pressure, cooling water pressure, boiler steam pressure, control air' },
+  { name:'Temperature Sensor (RTD)', eng:'Resistance Temperature Detector', type:'PT100 / PT1000', range:'-200 to +600°C', principle:'Resistansi platina berubah linear terhadap temperatur. PT100 = 100Ω pada 0°C', calibration:'Bath kalibrasi dengan reference thermometer. Check at 0°C (ice bath) dan 100°C (steam). Toleransi ±0.5°C', brands:'Endress+Hauser, Pyromation, Wika', apps:'Main engine jacket water, lube oil, exhaust gas, HFO sebelum injector, cooling water outlet' },
+  { name:'Flow Meter (Electromagnetic)', eng:'Electromagnetic / Coriolis Flow Meter', type:'Magmeter / Coriolis', range:'0.1–10 m/s flow velocity', principle:'Hukum Faraday: fluid konduktif yang bergerak dalam medan magnet menghasilkan EMF proporsional dengan kecepatan aliran', calibration:'In-situ: comparison dengan flow reference. Lab: gravimetric method. Toleransi ±0.5% reading', brands:'Yokogawa ADMAG, Endress+Hauser Promag, Siemens Sitrans', apps:'Fuel oil consumption metering, cooling water flow, ballast water flow measurement' },
+  { name:'Level Transmitter', eng:'DP / Guided Wave Radar Level', type:'DP type / GWR / Float', range:'0–5 m (tergantung tank)', principle:'DP type mengukur perbedaan tekanan hidrostatik. GWR: microwave pulse dipantulkan dari permukaan cairan', calibration:'Lower reference: liquid level di LRV. Upper reference: liquid level di URV. Adjust zero & span. Toleransi ±3mm', brands:'Rosemount 5300, Endress+Hauser Levelflex, Yokogawa EJA', apps:'HFO service tank, fresh water tank, ballast tank, boiler drum level, settling tank' },
+  { name:'Vibration Sensor', eng:'Accelerometer / Velocity Transducer', type:'Piezoelectric / IEPE', range:'0–100 g acceleration / 0–50 mm/s velocity', principle:'Piezoelectric crystal menghasilkan muatan listrik proporsional terhadap percepatan getaran', calibration:'Back-to-back calibration dengan reference accelerometer. Shaker table test. Toleransi ±5%', brands:'Kistler, PCB Piezotronics, Bently Nevada, SKF', apps:'Main engine bearing vibration, turbocharger, propeller shaft, generator rotor balance' },
+];
+
+const tools = [
+  { name:'Multimeter Digital', eng:'Digital Multimeter (DMM)', icon:'🔌', fn:'Mengukur tegangan (AC/DC), arus, resistansi, kontinuitas, dioda, dan kapasitansi', use:'Cek tegangan 440V di terminal motor, ukur resistansi isolasi kabel, continuity test alarm circuit', spec:'Range: 1000V AC/DC, 10A, CAT III 600V', brands:'Fluke 87V, Keysight U1253B, Hioki DT4282' },
+  { name:'Clamp Meter', eng:'Clamp-on Ammeter', icon:'🔷', fn:'Mengukur arus listrik besar (AC) tanpa memutus circuit, cukup clamp pada kabel', use:'Monitor arus motor pompa saat running (cek overload), cek load balancing generator, arus starting motor', spec:'Range: 1000A AC, True RMS', brands:'Fluke 376 FC, Hioki CM4003, Kyoritsu 2056R' },
+  { name:'Loop Calibrator', eng:'Process Loop Calibrator (4-20mA)', icon:'📡', fn:'Meng-source dan measure sinyal 4-20mA untuk kalibrasi transmitter pressure, temperature, flow, dan level', use:'Kalibrasi pressure transmitter di fuel line, simulate sinyal 4-20mA ke controller saat bench test, trim transmitter', spec:'Source/measure: 4-20mA, 0-24V, accuracy ±0.01%', brands:'Fluke 709H, Druck DPI620, Beamex MC6' },
+  { name:'Pressure Calibrator', eng:'Digital Pressure Calibrator', icon:'🔵', fn:'Referensi tekanan presisi tinggi untuk kalibrasi pressure gauge, transmitter, dan switch', use:'Kalibrasi pressure gauge di lube oil system, test set pressure safety valve, verify relief valve setting', spec:'Range: 0–700 bar, accuracy ±0.025% FS', brands:'Fluke 750PD, WIKA CPH6000, Druck DPI610' },
+  { name:'Temperature Calibrator', eng:'Dry Block / Liquid Bath Calibrator', icon:'🌡️', fn:'Menghasilkan temperatur referensi yang sangat stabil untuk kalibrasi thermometer dan RTD', use:'Kalibrasi RTD di jacket cooling water outlet, verify thermocouple di exhaust pyrometer, cek temperature switch', spec:'Range: -25 to +700°C, stability ±0.05°C', brands:'Fluke 9143, Beamex TC Premium, Isotech Gemini' },
+  { name:'Vibration Meter', eng:'Vibration Analyzer / Meter', icon:'📳', fn:'Mengukur tingkat getaran (velocity, acceleration, displacement) untuk predictive maintenance', use:'Monitor bearing condition main engine, cek alignment pompa setelah maintenance, baseline pompa baru', spec:'Meas: 0-500 mm/s (velocity), Freq: 2Hz–10kHz', brands:'Fluke 810, SKF CMVL 3600, Testo 440' },
+  { name:'Tachometer', eng:'Contact / Non-contact Tachometer', icon:'⭕', fn:'Mengukur kecepatan rotasi (RPM) shaft, motor, pompa, dan turbocharger', use:'Cek RPM purifier bowl, verify governor setting generator, monitor turbocharger speed', spec:'Range: 0–99,999 rpm, accuracy ±0.02%', brands:'Fluke 931, Checkline CDT-2000HD, Extech 461825' },
+];
+
+const tsData = [
+  { id:'ts1', symptom:'Temperature Exhaust Gas Tinggi', diag:['Bandingkan per-cylinder exhaust temp dari ECR readout','Cek pyrometer reading dan alarm history','Monitor turbocharger inlet/outlet temp'], cause:['Fuel injector tersumbat / bocor','Turbocharger fouled (kompressor atau turbin)','Scavenging air flow rendah','Timing injector bergeser','Beban berlebih pada mesin'], sol:['Service atau ganti injector','Lakukan compressor washing & turbine washing','Cek scavenging air cooler – bersihkan jika fouled','Hubungi chief engineer untuk adjustment timing','Reduce engine load segera'] },
+  { id:'ts2', symptom:'Pressure Lube Oil Drop', diag:['Cek LO pressure gauge di ECR dan lokal','Cek LO temperature dan level di sump tank','Cek alarm history dan trend'], cause:['Filter LO tersumbat (ΔP tinggi)','LO pump rusak atau cavitasi','Terlalu banyak clearance bearing (lube oil bypass)','Thermostat valve rusak – oil terlalu panas','Level LO di sump rendah'], sol:['Ganti filter cartridge – bypass jika darurat','Switch ke standby pump, periksa main pump','Jadwalkan bearing inspection – lapor ke CE','Periksa dan ganti thermostat valve','Tambah lube oil ke level yang benar'] },
+  { id:'ts3', symptom:'Motor Pompa Tidak Start', diag:['Cek panel apakah ada trip indicator atau alarm lamp','Test tegangan di terminal motor (440V ok?)','Cek position selector switch LOCAL/REMOTE','Cek fuse/MCB di panel motor'], cause:['Overload relay trip','Fuse putus / MCB trip','Kontaktor rusak atau tidak menutup','Motor terbakar (insulation failure)','Interlock tidak terpenuhi (contoh: high high level permissif)'], sol:['Reset overload setelah cek arus – cari penyebab overload','Ganti fuse / reset MCB','Cek koil kontaktor – ganti jika perlu','Megger test motor: jika < 1MΩ – rewind atau ganti','Periksa semua interlock dan permissif di ladder diagram'] },
+  { id:'ts4', symptom:'Sensor / Transmitter Error', diag:['Cek reading di DCS/IAS – compare dengan local gauge','Disconnect loop – measure signal dengan loop calibrator','Cek terminal box – adakah korosi atau loose connection'], cause:['Impulse line tersumbat (clogged)','Diaphragm transmitter rusak','Kalibrasi drift (zero atau span shift)','Korosi terminal, loose wiring','Ground loop interference'], sol:['Blow down impulse line','Ganti transmitter – kalibrasi sebelum dipasang','Kalibrasi ulang di-site dengan calibrator','Clean dan re-torque terminal, cek insulasi kabel','Cek grounding dan shielding kabel signal'] },
+  { id:'ts5', symptom:'Alarm Aktif Terus Menerus (Nuisance Alarm)', diag:['Identifikasi: alarm genuine atau false?','Cek apakah sensor masih di service','Bandingkan sensor reading vs proses aktual','Cek alarm setpoint di system'], cause:['Setpoint terlalu ketat terhadap proses normal','Sensor memang rusak atau drift','Kondisi proses memang abnormal (genuine alarm)','Wiring / termination bermasalah'], sol:['Jika false: isolate sensor, laporkan ke CE untuk investigation','Ganti atau kalibrasi sensor','Jika genuine alarm: investigasi kondisi proses','Re-terminate kabel dan cek shield grounding'] },
+];
+
+const cases = [
+  { title:'BLACKOUT – Total Power Failure', badge:'CASE 001', left:'penyebab', right:'deteksi', p3:'solusi', p4:'pencegahan', c1:'Generator overload akibat banyak beban start bersamaan. AVR failure menyebabkan tegangan drop. Blackout cascade saat port diesel tidak bisa pickup beban. Bisa juga: fuel oil supply failure ke generator diesel.', c2:'Semua lampu mati. Alarm sirene berbunyi. Emergency generator auto-start. ECR display blank. UPS backup aktif untuk EDP dan navigasi.', c3:'Emergency gen auto-start (T+30 detik). Identifikasi penyebab: cek overload history, AVR, fuel system. Sequential load restoration: blackout recovery procedure. Hindari start banyak motor bersamaan saat restore power.', c4:'Load shedding system yang proper. Staggered starting untuk motor besar. AVR maintenance rutin. Generator load test mingguan. Blackout recovery drill tiap 3 bulan.' },
+  { title:'BOILER TRIP – Emergency Shutdown', badge:'CASE 002', left:'penyebab', right:'deteksi', p3:'solusi', p4:'pencegahan', c1:'Low water level (dry firing hazard). Flame failure dari burner (clogged nozzle/fuel supply). High steam pressure (safety valve not lifting). Smoke detector activation di funnel area.', c2:'Boiler trip alarm di ECR. Steam pressure drop drastis. HFO heating system suhu turun. Steam tracing sistem mati. Alarm di fuel viscosity controller.', c3:'Identify trip cause dari alarm card. Jika low water: do NOT light up until water level normal dan penyebab diketahui. Bleed air, restore feed water. Re-light sesuai startup procedure. Monitor 30 menit pertama.', c4:'Daily water level check. Feed water pump maintenance. Burner tip bersih tiap 200 hrs. Safety valve test tiap 6 bulan. Water treatment harian untuk prevent scale.' },
+  { title:'FUEL OIL CONTAMINATION – Water in HFO', badge:'CASE 003', left:'penyebab', right:'deteksi', p3:'solusi', p4:'pencegahan', c1:'Air masuk ke fuel system dari kondensasi di HFO tank saat suhu turun. Tank vent tersumbat menyebabkan vacuum suction air. Bunker quality buruk mengandung water tinggi. Sea water masuk via heat exchanger bocor.', c2:'Purifier sering overflow dan discharge sludge berlebih. Main engine speed hunting. Misfiring dan exhaust smoke. Water content tinggi di purifier drain. Fuel viscosity tidak stabil.', c3:'Increase purifier running hours dan cleaning frequency. Drain semua air dari settling tank. Test fuel sample (FOBAS / lab analysis). Jika berat: pertimbangkan bunkering MGO sementara. Notify chief engineer dan report ke company.', c4:'Sample bunker fuel sebelum dan sesaat setelah bunkering (MARPOL BDN). Drain settling tank tiap hari. Monitor purifier sludge discharge rate. Regular fuel analysis lab tiap voyage.' },
+  { title:'COOLING FAILURE – Main Engine Overheating', badge:'CASE 004', left:'penyebab', right:'deteksi', p3:'solusi', p4:'pencegahan', c1:'Sea chest strainer tersumbat (fouling, medusa, marine growth). SW pump cavitasi. FW cooling pump failure. Thermostat valve stuck pada posisi bypass. Central cooler fouling parah akibat lama tidak dibersihkan.', c2:'High temperature alarm jacket water. Main engine slow down order dari bridge. ECR alarm: HT cooling outlet >90°C. Penurunan RPM otomatis (thermal protection). Exhaust temp naik abnormal.', c3:'Immediate: reduce engine speed (ring bridge). Check SW pump running and suction pressure. Clean sea chest strainer. Switch ke standby pump jika tersedia. Flush and check thermostat. If not resolved: stop engine (emergency).', c4:'Sea chest strainer cleaning tiap masuk port. FW cooler zinc anode tiap 3 bulan. Thermostat test tahunan. Standby pump ready setiap saat. Central cooler plate cleaning tiap 6 bulan.' },
+];
+
+const risks = [
+  { name:'OVERHEATING', icon:'🌡️', causes:['Cooling system failure','Lube oil breakdown','Excessive load','Sensor failure - no alarm'], measures:['Temperature alarm setpoint yang benar','Cooling water daily check','Standby pump always ready','Regular heat exchanger cleaning','Thermal imaging quarterly'] },
+  { name:'OVERPRESSURE', icon:'💥', causes:['Safety valve tidak bekerja','Blocked line','Manual valve tertutup saat operasi','Dead-heading pompa'], measures:['Safety valve test tiap 6 bulan','Pressure relief valve inspection','LOTO procedure saat isolasi line','Pressure indicator di setiap sistem','Operator training: tidak boleh dead-head pompa'] },
+  { name:'ELECTRICAL FAILURE', icon:'⚡', causes:['Insulation breakdown','Loose connection','Overloading','Water ingress ke panel'], measures:['Insulation test tahunan (megger)','Thermal scan tiap 6 bulan','Load balancing monitoring','IP rating panel sesuai lokasi (min IP44)','Arc flash PPE tersedia'] },
+  { name:'FIRE HAZARD', icon:'🔥', causes:['Fuel oil leak dekat hot surface','Electrical short circuit','HFO heater overtemp','Oil mist dari mesin rusak'], measures:['Fuel pipe double-skinned di area hot surface','DECT (oil mist detector) pada main engine','CO2/foam system ready at all times','Hot work permit procedure ketat','Fire drill tiap bulan'] },
+  { name:'FUEL LEAKAGE', icon:'🛢️', causes:['High pressure fuel pipe failure','Fitting corroded','Vibration fatigue crack','Gasket degraded'], measures:['Fuel pipe guard/shield terpasang','Drip tray di bawah semua fuel equipment','Regular pipe thickness measurement','Immediate clean up dan contain tiap spill','MARPOL: record semua incident di ORB'] },
+];
+
+const faqs = [
+  { q:'Mengapa engineer kapal tidak perlu mendalami teori PID secara matematis?', a:'Karena PID controller di kapal sudah didesain dan di-tune oleh vendor (Yokogawa, Honeywell, ABB). Engineer kapal tidak mengubah PID gains – tugas kita adalah memastikan sensor, transmitter, dan actuator bekerja dengan benar. Jika sistem hunting atau tidak stabil, kita lapor ke chief engineer dan vendor, bukan menghitung Kp Ki Kd sendiri. Fokus pada pemahaman fungsi sistem, bukan matematika di baliknya.' },
+  { q:'Mengapa lebih penting memahami alat daripada teori mendalam?', a:'Di atas kapal, tidak ada waktu untuk kalkulasi teoritis saat mesin breakdown. Yang dibutuhkan: (1) kenali symptom, (2) tahu di mana sensor dan actuator berada, (3) gunakan troubleshooting logic, (4) ganti komponen yang rusak. Semua ini membutuhkan penguasaan alat fisik, bukan derivasi persamaan diferensial. Teori penting sebagai background, tapi skill praktik yang menyelamatkan mesin.' },
+  { q:'Bagaimana cara membaca manual book dengan efektif?', a:'Struktur manual book: (1) General Description → pahami sistem secara keseluruhan, (2) Technical Specification → parameter operasional normal, (3) Operation → prosedur start/stop/normal operation, (4) Maintenance → PMS schedule dan prosedur, (5) Troubleshooting → symptom-cause-remedy table, (6) Parts List → kode spare part untuk order. Mulai dari troubleshooting section saat ada masalah, dan technical spec saat kalibrasi.' },
+  { q:'Bagaimana strategi belajar mandiri yang efektif untuk taruna teknika?', a:'Tiga sumber utama: (1) Manual book – setiap peralatan punya manual, baca bagian troubleshooting dan operation dulu. (2) AI tools (ChatGPT, Claude) – tanya spesifik: "jelaskan cara kerja purifier separator Alfa Laval AX 213 untuk cadet", (3) YouTube channels: Wärtsilä Academy, MAN training videos, ABB Marine tutorials. Buat catatan dalam format: Alat → Fungsi → Cara Kerja → Cara Maintenance → Cara Troubleshoot.' },
+  { q:'Apa yang harus dipersiapkan sebelum pertama kali naik kapal?', a:'(1) Familiar dengan P&ID diagram – minta dari perusahaan atau cari maker manual online. (2) Pelajari nama dan lokasi semua peralatan utama (engine room familiarization). (3) Bawa alat pribadi: multimeter, senter, safety shoes, hearing protection. (4) Ingat: di kapal Anda adalah pelajar – tanya banyak, observe lebih banyak. (5) STCW Cadet Record Book harus ditanda tangani officer – track semua kompetensi.' },
+  { q:'Apa perbedaan tugas watch engineer vs maintenance engineer?', a:'Watch engineer (watchkeeping): monitoring parameter engine room selama watch 4-8 jam, respond alarm, maintain log book, komunikasi dengan bridge – fokus pada keselamatan operasional real-time. Maintenance engineer: eksekusi PMS schedule, overhaul komponen, rekam hasil kerja – fokus pada kondisi jangka panjang equipment. Di kapal kecil, satu officer bisa merangkap keduanya. Di kapal besar, ada pembagian tugas yang lebih spesifik.' },
+  { q:'Bagaimana jika mesin utama breakdown di tengah laut?', a:'Prosedur: (1) Ring bridge – "Engine cannot maintain speed/dead slow" – bridge akan inform master dan manuver aman. (2) Identify penyebab dari alarm history dan sensor readings. (3) Coba troubleshoot sesuai manual book. (4) Jika tidak bisa: prepare anchor jika di perairan dangkal. (5) Chief engineer inform company / fleet manager. (6) Request assistance jika diperlukan (tug, salvage). Yang penting: safety of ship dan crew didahulukan, baru equipment.' },
+];
+
+const selfLearn = [
+  { step:'01', title:'Baca Manual Book', content:'Setiap peralatan di kapal punya manual book dari manufacturer. Format: General Description → Technical Spec → Operation → Maintenance → Troubleshooting. Mulai dari bagian yang paling relevan dengan kondisi saat itu. Manual book adalah "kitab suci" engineer kapal.' },
+  { step:'02', title:'Gunakan AI dengan Tepat', content:'Tanya AI (ChatGPT, Claude, dll) dengan spesifik: "Jelaskan cara kerja Alfa Laval fuel oil purifier model S-841 untuk cadet teknika". Bukan: "Jelaskan purifier". AI bisa bantu teori, troubleshooting guide, dan interpretasi data. Verifikasi dengan manual book.' },
+  { step:'03', title:'Datasheet & Spec Sheet', content:'Setiap sensor, transmitter, dan komponen punya datasheet dari manufacturer. Cari di website maker (Yokogawa, Rosemount, Endress+Hauser). Datasheet berisi: range, accuracy, material, wiring diagram, dan troubleshooting basic. Sangat berguna untuk kalibrasi dan replacement.' },
+  { step:'04', title:'Video Tutorial Maker', content:'Wärtsilä Academy (YouTube), MAN Energy Solutions training channel, ABB Marine, Alfa Laval training videos – semua tersedia gratis. Tonton video operasional dan maintenance mesin yang sama dengan yang ada di kapal. Kombinasikan dengan manual book.' },
+  { step:'05', title:'Cadet Record Book', content:'STCW Cadet Record Book harus diisi untuk setiap kompetensi yang dipelajari. Jangan tunggu ditanya officer – minta sign off setiap selesai mempelajari sistem baru. Record book ini adalah bukti kompetensi untuk mendapatkan Certificate of Competency (CoC).' },
+  { step:'06', title:'Forum & Community', content:'Eng-Tips Marine Forum, The Motorship online community, MarineInsight.com – komunitas engineer kapal profesional yang berbagi pengalaman nyata. Baca thread troubleshooting dari engineer berpengalaman. Jangan malu bertanya dengan pertanyaan spesifik.' },
+];
+
+const downloads = [
+  { icon:'📋', title:'Daily Engine Room Log Template', desc:'Template log harian ECR: semua parameter mesin, generator, dan auxiliary' },
+  { icon:'🔧', title:'Maintenance Checklist – Main Engine', desc:'Checklist PMS main engine dari 250 hrs hingga 24,000 hrs running hours' },
+  { icon:'🔍', title:'Troubleshooting Quick Reference Card', desc:'Kartu referensi cepat untuk 20 masalah umum engine room' },
+  { icon:'📐', title:'P&ID Symbols Glossary', desc:'Panduan lengkap simbol Piping & Instrumentation Diagram untuk teknika' },
+  { icon:'⚖️', title:'Calibration Record Sheet', desc:'Form pencatatan kalibrasi instrumen sesuai standar class society' },
+  { icon:'🛡️', title:'JSA Template Blank', desc:'Template kosong Job Safety Analysis siap pakai untuk semua pekerjaan di engine room' },
+  { icon:'🔌', title:'Electrical Troubleshooting Guide', desc:'Panduan troubleshooting motor listrik 440V: start, overload, insulation failure' },
+  { icon:'📊', title:'PMS Schedule Template', desc:'Template jadwal Plan Maintenance System berbasis running hours dan calendar' },
+];
+
+// ========================
+// RENDER FUNCTIONS
+// ========================
+
+function renderERGrid() {
+  const grid = document.getElementById('erGrid');
+  grid.innerHTML = erSystems.map(s => `
+    <div class="er-system" onclick="showERDetail('${s.id}')" id="er-${s.id}">
+      <span class="er-sys-icon">${s.icon}</span>
+      <div class="er-sys-name">${s.name}</div>
+      <div class="er-sys-code">${s.code}</div>
+    </div>
+  `).join('');
+}
+
+function showERDetail(id) {
+  const s = erSystems.find(x => x.id === id);
+  document.querySelectorAll('.er-system').forEach(el => el.classList.remove('active'));
+  document.getElementById('er-'+id).classList.add('active');
+  const det = document.getElementById('er-detail');
+  det.className = 'show';
+  det.innerHTML = `
+    <div class="detail-title">${s.icon} ${s.name} — ${s.code}</div>
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="detail-item-label">FUNGSI</div>
+        <div class="detail-item-value">${s.desc}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-item-label">KOMPONEN UTAMA</div>
+        <div class="detail-item-value">${s.comps.join(' · ')}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-item-label">PARAMETER OPERASIONAL</div>
+        <div class="detail-item-value">${s.params}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-item-label">MANUFACTURER</div>
+        <div class="detail-item-value">${s.makers}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderEquipment() {
+  const grid = document.getElementById('eqGrid');
+  grid.innerHTML = equipment.map((e,i) => `
+    <div class="eq-card" onclick="showEqModal(${i})" data-cat="${e.cat}" data-name="${e.name.toLowerCase()}">
+      <div class="eq-card-header">
+        <div class="eq-name">${e.name}</div>
+        <div class="eq-category">${e.cat}</div>
+      </div>
+      <div class="eq-function">${e.fn.substring(0,100)}...</div>
+      <div class="eq-meta">
+        <span class="eq-tag">${e.brand}</span>
+        <span class="eq-tag">${e.loc.split(' – ')[0]}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterEquipment() {
+  const search = document.getElementById('eqSearch').value.toLowerCase();
+  const cat = document.getElementById('eqFilter').value;
+  document.querySelectorAll('.eq-card').forEach(card => {
+    const matchSearch = card.dataset.name.includes(search);
+    const matchCat = !cat || card.dataset.cat === cat;
+    card.style.display = matchSearch && matchCat ? '' : 'none';
+  });
+}
+
+function showEqModal(i) {
+  const e = equipment[i];
+  document.getElementById('modalTitle').textContent = e.name;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-section">
+      <div class="modal-section-title">KATEGORI & BRAND</div>
+      <p><span class="brand-badge">${e.cat}</span> <span class="brand-badge">${e.brand}</span></p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">FUNGSI</div>
+      <p>${e.fn}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">LOKASI DI KAPAL</div>
+      <p>${e.loc}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">PARAMETER YANG DIKONTROL</div>
+      <p>${e.param}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">MAINTENANCE</div>
+      <p>${e.maint}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">TROUBLESHOOTING</div>
+      <p>${e.trouble}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">SPARE PART PENTING</div>
+      <p>${e.spare}</p>
+    </div>
+  `;
+  document.getElementById('modal').className = 'show';
+}
+
+function closeModal() {
+  document.getElementById('modal').className = '';
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function renderCtrl() {
+  document.getElementById('ctrlGrid').innerHTML = controlSystems.map(c => `
+    <div class="ctrl-card">
+      <div class="ctrl-name">${c.name}</div>
+      <div class="ctrl-row"><span class="ctrl-label">LOKASI</span><span class="ctrl-value">${c.where}</span></div>
+      <div class="ctrl-row"><span class="ctrl-label">YANG DIKONTROL</span><span class="ctrl-value">${c.what}</span></div>
+      <div class="ctrl-row"><span class="ctrl-label">SENSOR</span><span class="ctrl-value">${c.sensor}</span></div>
+      <div class="ctrl-row"><span class="ctrl-label">ACTUATOR</span><span class="ctrl-value">${c.actuator}</span></div>
+      <div class="ctrl-row" style="border:none;padding-top:10px;flex-direction:column;gap:6px;">
+        <span class="ctrl-label" style="margin-bottom:4px;">SERING RUSAK</span>
+        <div>${c.failure.map(f => `<span class="failure-badge">${f}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderInstr() {
+  document.getElementById('instrGrid').innerHTML = instruments.map(ins => `
+    <div class="instr-card">
+      <div class="instr-name">${ins.name}</div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">${ins.eng} · ${ins.type}</div>
+      <div class="instr-spec">Range: ${ins.range}</div>
+      <div style="margin-bottom:8px;">
+        <div class="modal-section-title" style="margin-bottom:4px;">PRINSIP KERJA</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">${ins.principle}</div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <div class="modal-section-title" style="margin-bottom:4px;">KALIBRASI</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">${ins.calibration}</div>
+      </div>
+      <div>
+        <div class="modal-section-title" style="margin-bottom:4px;">BRAND / APLIKASI</div>
+        <div style="font-size:12px;color:var(--text-secondary);">${ins.brands}</div>
+        <div style="font-size:11px;color:var(--accent-blue);margin-top:6px;font-family:'Share Tech Mono',monospace;">${ins.apps}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTools() {
+  document.getElementById('toolsGrid').innerHTML = tools.map(t => `
+    <div class="tool-card">
+      <div style="font-size:32px;margin-bottom:8px;">${t.icon}</div>
+      <div class="tool-name">${t.name}</div>
+      <div class="tool-eng-name">${t.eng}</div>
+      <div style="margin-bottom:12px;">
+        <div class="modal-section-title" style="margin-bottom:4px;">FUNGSI</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">${t.fn}</div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <div class="modal-section-title" style="margin-bottom:4px;">PENGGUNAAN DI KAPAL</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">${t.use}</div>
+      </div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--accent-blue);">${t.brands}</div>
+    </div>
+  `).join('');
+}
+
+function renderTS() {
+  document.getElementById('tsContainer').innerHTML = tsData.map(ts => `
+    <div class="ts-case" id="${ts.id}">
+      <div class="ts-header" onclick="toggleTS('${ts.id}')">
+        <span class="ts-symptom-badge">SYMPTOM</span>
+        <span class="ts-symptom-title">${ts.symptom}</span>
+        <span class="ts-toggle">▼</span>
+      </div>
+      <div class="ts-body">
+        <div class="ts-step diagnosis">
+          <div class="ts-step-label">DIAGNOSIS</div>
+          <ul>${ts.diag.map(d=>`<li>${d}</li>`).join('')}</ul>
+        </div>
+        <div class="ts-step cause">
+          <div class="ts-step-label">KEMUNGKINAN PENYEBAB</div>
+          <ul>${ts.cause.map(c=>`<li>${c}</li>`).join('')}</ul>
+        </div>
+        <div class="ts-step solution">
+          <div class="ts-step-label">SOLUSI</div>
+          <ul>${ts.sol.map(s=>`<li>${s}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTS(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+function renderCases() {
+  document.getElementById('caseContainer').innerHTML = cases.map(c => `
+    <div class="case-card">
+      <div class="case-badge">${c.badge}</div>
+      <div class="case-title">${c.title}</div>
+      <div class="case-grid">
+        <div class="case-section penyebab">
+          <div class="case-section-label">PENYEBAB</div>
+          <p>${c.c1}</p>
+        </div>
+        <div class="case-section deteksi">
+          <div class="case-section-label">DETEKSI</div>
+          <p>${c.c2}</p>
+        </div>
+        <div class="case-section solusi">
+          <div class="case-section-label">SOLUSI</div>
+          <p>${c.c3}</p>
+        </div>
+        <div class="case-section pencegahan">
+          <div class="case-section-label">PENCEGAHAN</div>
+          <p>${c.c4}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderRisk() {
+  document.getElementById('riskGrid').innerHTML = risks.map(r => `
+    <div class="risk-card">
+      <div style="font-size:28px;margin-bottom:8px;">${r.icon}</div>
+      <div class="risk-name">${r.name}</div>
+      <div style="margin-bottom:12px;">
+        <div class="modal-section-title" style="margin-bottom:6px;">PENYEBAB</div>
+        <ul style="list-style:none;padding:0;">${r.causes.map(c=>`<li style="font-size:12px;color:var(--text-secondary);padding:2px 0 2px 14px;position:relative;"><span style="position:absolute;left:0;color:var(--accent-red);">✕</span>${c}</li>`).join('')}</ul>
+      </div>
+      <div>
+        <div class="modal-section-title" style="margin-bottom:6px;">MITIGASI</div>
+        <ul style="list-style:none;padding:0;">${r.measures.map(m=>`<li style="font-size:12px;color:var(--text-secondary);padding:2px 0 2px 14px;position:relative;"><span style="position:absolute;left:0;color:var(--accent-green);">✓</span>${m}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFAQ() {
+  document.getElementById('faqContainer').innerHTML = faqs.map((f,i) => `
+    <div class="faq-item" id="faq${i}">
+      <div class="faq-question" onclick="toggleFAQ(${i})">${f.q}<span class="faq-arrow">▼</span></div>
+      <div class="faq-answer">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(i) {
+  document.getElementById('faq'+i).classList.toggle('open');
+}
+
+function renderSelfLearn() {
+  document.getElementById('slGrid').innerHTML = selfLearn.map(s => `
+    <div class="sl-card">
+      <div class="sl-step">${s.step}</div>
+      <div class="sl-title">${s.title}</div>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-top:8px;">${s.content}</p>
+    </div>
+  `).join('');
+}
+
+function renderDownload() {
+  document.getElementById('dlGrid').innerHTML = downloads.map(d => `
+    <div class="download-card" onclick="alert('File dapat diunduh melalui instruktur Anda.\n\n'+this.querySelector('.dl-title').textContent)">
+      <div class="dl-icon">${d.icon}</div>
+      <div>
+        <div class="dl-title">${d.title}</div>
+        <div class="dl-desc">${d.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ========================
+// TABS
+// ========================
+function switchTab(group, tab, btn) {
+  document.querySelectorAll(`#${group}-inspection, #${group}-preventive, #${group}-predictive, #${group}-calibration, #${group}-panel, #${group}-pompa, #${group}-boiler, #${group}-fuel`).forEach(el => { if(el) el.classList.remove('active'); });
+  const target = document.getElementById(`${group}-${tab}`);
+  if (target) target.classList.add('active');
+  btn.closest('.tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ========================
+// SIDEBAR SCROLL SPY
+// ========================
+function setupScrollSpy() {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('#sidebar a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`#sidebar a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  sections.forEach(s => observer.observe(s));
+}
+
+// ========================
+// FADE ANIMATIONS
+// ========================
+function setupAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+}
+
+// ========================
+// HAMBURGER
+// ========================
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ========================
+// INIT
+// ========================
+document.addEventListener('DOMContentLoaded', () => {
+  renderERGrid();
+  renderEquipment();
+  renderCtrl();
+  renderInstr();
+  renderTools();
+  renderTS();
+  renderCases();
+  renderRisk();
+  renderFAQ();
+  renderSelfLearn();
+  renderDownload();
+  setupScrollSpy();
+  setupAnimations();
+
+  // Auto-show first ER system
+  setTimeout(() => showERDetail('me'), 500);
+});
+</script>
+</body>
+</html>
